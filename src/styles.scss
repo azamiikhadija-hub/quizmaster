@@ -1,1 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
+﻿/* ==========================================================
+   QuizMaster : styles globaux et palette de couleurs
+   Utilisation : color: var(--qm-primary);
+   ========================================================== */
+
+:root {
+  /* Couleurs principales */
+  --qm-primary: #5b4bdb;
+  --qm-primary-dark: #4435b5;
+  --qm-primary-light: #ece9ff;
+  --qm-accent: #ff8a3d;
+
+  /* Fonds et textes */
+  --qm-bg: #f6f7fb;
+  --qm-surface: #ffffff;
+  --qm-text: #1f2340;
+  --qm-text-muted: #6b7090;
+  --qm-border: #e2e4ef;
+
+  /* États */
+  --qm-success: #1f9d63;
+  --qm-danger: #d93f4c;
+
+  /* Difficulté */
+  --qm-facile: #1f9d63;
+  --qm-moyen: #e8a317;
+  --qm-difficile: #d93f4c;
+
+  /* Forme */
+  --qm-radius: 14px;
+  --qm-shadow: 0 6px 20px rgba(31, 35, 64, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--qm-bg);
+  color: var(--qm-text);
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.5;
+}
