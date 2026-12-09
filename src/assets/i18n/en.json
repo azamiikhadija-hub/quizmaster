@@ -1,7 +1,12 @@
 {
   "common": {},
   "nav": {},
-  "home": {},
+  "home": {
+    "titre": "QuizMaster",
+    "sousTitre": "Create your own quizzes, play them against the clock and track your score.",
+    "btnCatalogue": "Browse the catalogue",
+    "btnCreer": "Create a quiz"
+  },
   "catalogue": {},
   "classement": {},
   "creer": {},

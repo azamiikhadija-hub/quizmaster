@@ -1,7 +1,12 @@
 {
   "common": {},
   "nav": {},
-  "home": {},
+  "home": {
+    "titre": "QuizMaster",
+    "sousTitre": "Crée tes propres quiz, passe-les avec un chronomètre et suis ton score.",
+    "btnCatalogue": "Voir le catalogue",
+    "btnCreer": "Créer un quiz"
+  },
   "catalogue": {},
   "classement": {},
   "creer": {},
