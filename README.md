@@ -1,59 +1,50 @@
-# Quizmaster
+# QuizMaster
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Application web de quiz en Angular (standalone, signals), sans backend.
+Mini-projet M234, EST Tétouan, S3, 2026-2027.
 
-## Development server
+## Fonctionnalités
 
-To start a local development server, run:
+- Catalogue de quiz (catégorie, difficulté)
+- Création de quiz (formulaire réactif avec FormArray et validators personnalisés)
+- Passage du quiz avec chronomètre, correction vert/rouge et barre de progression
+- Résultats, historique (10 dernières parties) et classement top 5 par quiz
+- Interface en 3 langues (arabe, français, anglais) avec RTL
+- Responsive (dès 320 px)
+
+## Technologies
+
+Angular, TypeScript strict, SCSS, signals (`signal`, `computed`, `effect`), routes lazy-loaded, `localStorage`.
+
+## Installation
 
 ```bash
+git clone https://github.com/azamiikhadija-hub/quizmaster
+cd quizmaster
+git checkout develop
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'application est disponible sur `http://localhost:4200`.
 
-## Code scaffolding
+## Structure
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- `src/app/pages/` : pages (accueil, catalogue, creer-quiz, passage-quiz, resultats, historique)
+- `src/app/shared/` : modèles et composants partagés
+- `src/app/services/` : QuizService, TimerService, I18nService, HistoriqueService, ClassementService
+- `src/assets/quiz.json` : quiz initiaux
+- `src/assets/i18n/` : traductions ar, fr, en
 
-```bash
-ng generate component component-name
-```
+## Équipe
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Membre | Rôle |
+|---|---|
+| A (Khadija Alazami) | Chef de projet, noyau, passage du quiz |
+| B (Khadija Bouikhri) | Création de quiz et données |
+| C (Hajar Aouni) | Accueil, catalogue, classement |
+| D (Joumaa Errahli) | i18n, navbar, résultats, historique |
 
-```bash
-ng generate --help
-```
+## Workflow Git
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Branches `main` (stable) et `develop` (intégration). Chaque membre travaille sur sa branche `feature/...` et ouvre une Pull Request vers `develop`.
