@@ -1,0 +1,173 @@
+[
+  {
+    "id": "quiz-web-1",
+    "titre": "Fondamentaux du Web et HTTP",
+    "categorie": "Développement Web",
+    "difficulte": "facile",
+    "tempsParQuestion": 20,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quelle méthode HTTP est généralement utilisée pour récupérer une ressource sans la modifier ?",
+        "choix": ["GET", "POST", "DELETE", "PATCH"],
+        "indexBonneReponse": 0
+      },
+      {
+        "id": 2,
+        "enonce": "Quel code de statut HTTP indique qu'une ressource a été créée avec succès ?",
+        "choix": ["200", "201", "301", "404"],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 3,
+        "enonce": "Quelle balise HTML définit le lien principal vers une feuille de style externe ?",
+        "choix": ["<script>", "<style>", "<link>", "<meta>"],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 4,
+        "enonce": "Quel en-tête HTTP précise le format des données envoyées dans le corps de la requête ?",
+        "choix": ["Authorization", "Content-Type", "Accept-Language", "Cache-Control"],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 5,
+        "enonce": "Quelle propriété CSS permet de créer une disposition flexible sur une ligne ou une colonne ?",
+        "choix": ["display: grid", "display: flex", "position: sticky", "float: left"],
+        "indexBonneReponse": 1
+      }
+    ]
+  },
+  {
+    "id": "quiz-angular-2",
+    "titre": "Angular Moderne : Signals et Formulaires",
+    "categorie": "Frontend / Angular",
+    "difficulte": "moyen",
+    "tempsParQuestion": 20,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quelle fonction crée une valeur réactive dérivée qui se recalcule automatiquement ?",
+        "choix": ["signal()", "computed()", "effect()", "input()"],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 2,
+        "enonce": "Quelle classe Angular représente une liste dynamique de contrôles de formulaire ?",
+        "choix": ["FormControl", "FormGroup", "FormArray", "FormBuilder"],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 3,
+        "enonce": "Quelle syntaxe de contrôle de flux remplace *ngIf dans les templates Angular récents ?",
+        "choix": ["@if / @else", "#if / #else", "[if] / [else]", "{{ if / else }}"],
+        "indexBonneReponse": 0
+      },
+      {
+        "id": 4,
+        "enonce": "Comment injecter un service dans un composant ou un autre service de façon moderne ?",
+        "choix": ["inject(MonService)", "new MonService()", "ServiceLocator.get()", "@Autowired()"],
+        "indexBonneReponse": 0
+      },
+      {
+        "id": 5,
+        "enonce": "Quel module doit être importé pour utiliser [formGroup] et formArrayName ?",
+        "choix": ["FormsModule", "ReactiveFormsModule", "RouterModule", "HttpClientModule"],
+        "indexBonneReponse": 1
+      }
+    ]
+  },
+  {
+    "id": "quiz-algo-3",
+    "titre": "Algorithmique et Structures de Données",
+    "categorie": "Informatique",
+    "difficulte": "difficile",
+    "tempsParQuestion": 20,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quelle est la complexité temporelle moyenne d'une recherche dans une table de hachage bien équilibrée ?",
+        "choix": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        "indexBonneReponse": 0
+      },
+      {
+        "id": 2,
+        "enonce": "Quelle structure de données suit le principe LIFO (Last In, First Out) ?",
+        "choix": [
+          "La file (Queue)",
+          "La pile (Stack)",
+          "Le graphe orienté",
+          "L'arbre binaire de recherche"
+        ],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 3,
+        "enonce": "Quel algorithme de tri a une complexité pire cas en O(n²) mais reste simple et sur place ?",
+        "choix": [
+          "Tri fusion (Merge Sort)",
+          "Tri rapide (Quick Sort)",
+          "Tri par insertion (Insertion Sort)",
+          "Tri par tas (Heap Sort)"
+        ],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 4,
+        "enonce": "Dans un parcours en largeur (BFS) d'un graphe, quelle structure auxiliaire est utilisée ?",
+        "choix": ["Une pile", "Une file", "Un tas binaire", "Une table d'adjacence"],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 5,
+        "enonce": "Quelle technique consiste à décomposer un problème en sous-problèmes qui se chevauchent et mémoriser leurs résultats ?",
+        "choix": [
+          "Diviser pour régner",
+          "Programmation dynamique",
+          "Retour sur trace (Backtracking)",
+          "Algorithme glouton"
+        ],
+        "indexBonneReponse": 1
+      }
+    ]
+  },
+  {
+    "id": "quiz-culture-4",
+    "titre": "Sciences et Culture Générale",
+    "categorie": "Culture Générale",
+    "difficulte": "facile",
+    "tempsParQuestion": 20,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quelle planète du Système solaire est connue sous le nom de « planète rouge » ?",
+        "choix": ["Vénus", "Mars", "Jupiter", "Saturne"],
+        "indexBonneReponse": 1
+      },
+      {
+        "id": 2,
+        "enonce": "Quel est le symbole chimique de l'eau ?",
+        "choix": ["CO2", "O2", "H2O", "NaCl"],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 3,
+        "enonce": "Combien de minutes compte une heure complète ?",
+        "choix": ["45", "50", "60", "90"],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 4,
+        "enonce": "Quel océan borde la côte ouest du Maroc ?",
+        "choix": ["L'océan Indien", "L'océan Pacifique", "L'océan Atlantique", "L'océan Arctique"],
+        "indexBonneReponse": 2
+      },
+      {
+        "id": 5,
+        "enonce": "Quel organe pompe le sang dans tout le corps humain ?",
+        "choix": ["Les poumons", "Le foie", "Le cœur", "Les reins"],
+        "indexBonneReponse": 2
+      }
+    ]
+  }
+]

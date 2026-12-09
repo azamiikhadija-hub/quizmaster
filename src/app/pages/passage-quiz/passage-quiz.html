@@ -1,1 +1,73 @@
-<p>passage-quiz works!</p>
+@if (!quiz()) {
+  <p class="message">Quiz introuvable ou en cours de chargement...</p>
+} @else if (!demarre()) {
+  <section class="carte">
+    <h2>{{ quiz()!.titre }}</h2>
+    <p>{{ total() }} questions · {{ quiz()!.tempsParQuestion }} s par question</p>
+
+    <label for="pseudo">Ton pseudo</label>
+    <input
+      #champ
+      id="pseudo"
+      type="text"
+      class="champ-pseudo"
+      maxlength="15"
+      placeholder="Ex : Khadija"
+      [value]="pseudo()"
+      (input)="majPseudo(champ.value)"
+      (keyup.enter)="commencer()" />
+
+    @if (erreurPseudo()) {
+      <p class="erreur">{{ erreurPseudo() }}</p>
+    }
+
+    <button type="button" class="suivant" (click)="commencer()">Commencer</button>
+  </section>
+} @else if (termine()) {
+  <section class="carte fin">
+    <h2>Quiz terminé</h2>
+    <p class="score-final">{{ pseudo() }}, ton score : {{ score() }} / {{ total() }}</p>
+  </section>
+} @else if (question(); as q) {
+  <section class="carte">
+    <h2>{{ quiz()!.titre }}</h2>
+
+    <div class="infos">
+      <span>Question {{ index() + 1 }} / {{ total() }}</span>
+      <span>Score : {{ score() }}</span>
+      <span class="timer" [class.urgent]="timer.tempsRestant() <= 5">
+        {{ timer.tempsRestant() }} s
+      </span>
+    </div>
+
+    <app-barre-progression
+      [valeur]="index() + (repondu() ? 1 : 0)"
+      [max]="total()" />
+
+    @for (item of [q]; track item.id) {
+      <div class="question-bloc">
+        <p class="enonce">{{ item.enonce }}</p>
+
+        <div class="choix">
+          @for (c of item.choix; track $index) {
+            <button
+              type="button"
+              class="choix-btn"
+              [class.correct]="estCorrect($index)"
+              [class.faux]="estFaux($index)"
+              [disabled]="repondu()"
+              (click)="repondre($index)">
+              {{ c }}
+            </button>
+          }
+        </div>
+
+        @if (repondu()) {
+          <button type="button" class="suivant" (click)="suivant()">
+            {{ estDerniere() ? 'Voir le résultat' : 'Suivant' }}
+          </button>
+        }
+      </div>
+    }
+  </section>
+}

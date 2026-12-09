@@ -1,0 +1,8 @@
+<div
+  class="barre"
+  role="progressbar"
+  [attr.aria-valuenow]="valeur()"
+  aria-valuemin="0"
+  [attr.aria-valuemax]="max()">
+  <div class="remplissage" [style.width.%]="pourcentage()"></div>
+</div>
