@@ -1,9 +1,32 @@
-<p>@if (!quiz()) {
+@if (!quiz()) {
   <p class="message">Quiz introuvable ou en cours de chargement...</p>
+} @else if (!demarre()) {
+  <section class="carte">
+    <h2>{{ quiz()!.titre }}</h2>
+    <p>{{ total() }} questions · {{ quiz()!.tempsParQuestion }} s par question</p>
+
+    <label for="pseudo">Ton pseudo</label>
+    <input
+      #champ
+      id="pseudo"
+      type="text"
+      class="champ-pseudo"
+      maxlength="15"
+      placeholder="Ex : Khadija"
+      [value]="pseudo()"
+      (input)="majPseudo(champ.value)"
+      (keyup.enter)="commencer()" />
+
+    @if (erreurPseudo()) {
+      <p class="erreur">{{ erreurPseudo() }}</p>
+    }
+
+    <button type="button" class="suivant" (click)="commencer()">Commencer</button>
+  </section>
 } @else if (termine()) {
   <section class="carte fin">
     <h2>Quiz terminé</h2>
-    <p class="score-final">Score : {{ score() }} / {{ total() }}</p>
+    <p class="score-final">{{ pseudo() }}, ton score : {{ score() }} / {{ total() }}</p>
   </section>
 } @else if (question(); as q) {
   <section class="carte">
@@ -39,4 +62,4 @@
       </button>
     }
   </section>
-}</p>
+}

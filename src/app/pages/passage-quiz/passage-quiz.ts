@@ -17,14 +17,18 @@ export class PassageQuiz {
 
   private id = this.route.snapshot.paramMap.get('id');
 
+  // Pseudo
+  pseudo = signal('');
+  erreurPseudo = signal('');
+
   // État de la partie
+  demarre = signal(false);
   index = signal(0);
   score = signal(0);
   choixFait = signal<number | null>(null);
   repondu = signal(false);
   termine = signal(false);
   reponses = signal<Reponse[]>([]);
-  private demarre = signal(false);
 
   // Valeurs calculées
   quiz = computed(() => this.quizService.quizzes().find(q => q.id === this.id));
@@ -33,17 +37,6 @@ export class PassageQuiz {
   estDerniere = computed(() => this.index() + 1 >= this.total());
 
   constructor() {
-    // Démarre le timer dès que le quiz est chargé
-    effect(() => {
-      const q = this.quiz();
-      if (q && !this.demarre()) {
-        untracked(() => {
-          this.demarre.set(true);
-          this.timer.demarrer(q.tempsParQuestion);
-        });
-      }
-    });
-
     // Temps écoulé : on enregistre "pas de réponse"
     effect(() => {
       const fini = this.timer.expire();
@@ -54,6 +47,25 @@ export class PassageQuiz {
 
     // Arrête le timer quand on quitte la page
     inject(DestroyRef).onDestroy(() => this.timer.arreter());
+  }
+
+  majPseudo(valeur: string): void {
+    this.pseudo.set(valeur);
+    this.erreurPseudo.set('');
+  }
+
+  commencer(): void {
+    const p = this.pseudo().trim();
+    if (p.length < 2 || p.length > 15) {
+      this.erreurPseudo.set('Le pseudo doit contenir entre 2 et 15 caractères.');
+      return;
+    }
+    const q = this.quiz();
+    if (!q) return;
+
+    this.pseudo.set(p);
+    this.demarre.set(true);
+    this.timer.demarrer(q.tempsParQuestion);
   }
 
   repondre(i: number | null): void {
