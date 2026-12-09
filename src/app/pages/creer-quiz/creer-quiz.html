@@ -1,1 +1,38 @@
-<p>creer-quiz works!</p>
+<section class="creer">
+  <h1>Créer un quiz</h1>
+
+  <form [formGroup]="form">
+    <div class="champ">
+      <label for="titre">Titre</label>
+      <input id="titre" type="text" formControlName="titre" />
+    </div>
+
+    <div class="champ">
+      <label for="categorie">Catégorie</label>
+      <input id="categorie" type="text" formControlName="categorie" />
+    </div>
+
+    <div class="champ">
+      <label for="difficulte">Difficulté</label>
+      <select id="difficulte" formControlName="difficulte">
+        @for (d of difficultes; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </div>
+
+    <h2>Questions ({{ questions.length }})</h2>
+
+    @for (q of questions.controls; track $index) {
+      <app-question-form
+        [group]="q"
+        [numero]="$index + 1"
+        (supprimer)="supprimerQuestion($index)"
+      />
+    } @empty {
+      <p>Aucune question. Ajoutez-en au moins 5.</p>
+    }
+
+    <button type="button" (click)="ajouterQuestion()">+ Ajouter une question</button>
+  </form>
+</section>
