@@ -92,3 +92,43 @@
   color: #c62828;
   margin: 0.25rem 0;
 }
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes secousse {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.03); }
+}
+
+.question-bloc {
+  animation: entree 0.35s ease-out;
+}
+
+.choix-btn.correct {
+  animation: pulse 0.3s ease;
+}
+
+.choix-btn.faux {
+  animation: secousse 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-bloc,
+  .choix-btn.correct,
+  .choix-btn.faux {
+    animation: none;
+  }
+}

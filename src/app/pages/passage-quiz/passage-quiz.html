@@ -39,31 +39,35 @@
         {{ timer.tempsRestant() }} s
       </span>
     </div>
-        <app-barre-progression
+
+    <app-barre-progression
       [valeur]="index() + (repondu() ? 1 : 0)"
       [max]="total()" />
 
+    @for (item of [q]; track item.id) {
+      <div class="question-bloc">
+        <p class="enonce">{{ item.enonce }}</p>
 
-    <p class="enonce">{{ q.enonce }}</p>
+        <div class="choix">
+          @for (c of item.choix; track $index) {
+            <button
+              type="button"
+              class="choix-btn"
+              [class.correct]="estCorrect($index)"
+              [class.faux]="estFaux($index)"
+              [disabled]="repondu()"
+              (click)="repondre($index)">
+              {{ c }}
+            </button>
+          }
+        </div>
 
-    <div class="choix">
-      @for (c of q.choix; track $index) {
-        <button
-          type="button"
-          class="choix-btn"
-          [class.correct]="estCorrect($index)"
-          [class.faux]="estFaux($index)"
-          [disabled]="repondu()"
-          (click)="repondre($index)">
-          {{ c }}
-        </button>
-      }
-    </div>
-
-    @if (repondu()) {
-      <button type="button" class="suivant" (click)="suivant()">
-        {{ estDerniere() ? 'Voir le résultat' : 'Suivant' }}
-      </button>
+        @if (repondu()) {
+          <button type="button" class="suivant" (click)="suivant()">
+            {{ estDerniere() ? 'Voir le résultat' : 'Suivant' }}
+          </button>
+        }
+      </div>
     }
   </section>
 }
