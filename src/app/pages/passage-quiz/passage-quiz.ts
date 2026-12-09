@@ -1,3 +1,4 @@
+import { BarreProgression } from '../../shared/barre-progression/barre-progression';
 import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { QuizService } from '../../services/quiz.service';
@@ -6,7 +7,7 @@ import { Reponse } from '../../shared/models/quiz.model';
 
 @Component({
   selector: 'app-passage-quiz',
-  imports: [],
+    imports: [BarreProgression],
   templateUrl: './passage-quiz.html',
   styleUrl: './passage-quiz.scss'
 })

@@ -39,6 +39,10 @@
         {{ timer.tempsRestant() }} s
       </span>
     </div>
+        <app-barre-progression
+      [valeur]="index() + (repondu() ? 1 : 0)"
+      [max]="total()" />
+
 
     <p class="enonce">{{ q.enonce }}</p>
 
