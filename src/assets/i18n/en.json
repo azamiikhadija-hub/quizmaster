@@ -1,42 +1,11 @@
 {
-  "common": {
-    "appName": "QuizMaster",
-    "loading": "Loading...",
-    "error": "An error occurred",
-    "save": "Save",
-    "cancel": "Cancel",
-    "back": "Back",
-    "score": "Score",
-    "date": "Date",
-    "pseudo": "Nickname"
-  },
-  "nav": {
-    "home": "Home",
-    "catalogue": "Catalogue",
-    "create": "Create Quiz",
-    "results": "Results",
-    "history": "History",
-    "darkMode": "Dark mode",
-    "lightMode": "Light mode",
-    "menu": "Menu"
-  },
-  "resultats": {
-    "title": "Game Results",
-    "noResult": "No recent result available. Start a quiz from the catalogue.",
-    "successRate": "Success rate",
-    "summary": "Answer summary",
-    "question": "Question",
-    "correct": "Correct",
-    "incorrect": "Incorrect",
-    "noAnswer": "No answer",
-    "replay": "Play again",
-    "backCatalogue": "Back to catalogue"
-  },
-  "historique": {
-    "title": "Match History",
-    "empty": "No games recorded yet.",
-    "clear": "Clear history",
-    "quiz": "Quiz",
-    "result": "Result"
-  }
+  "common": {},
+  "nav": {},
+  "home": {},
+  "catalogue": {},
+  "classement": {},
+  "creer": {},
+  "quiz": {},
+  "resultats": {},
+  "historique": {}
 }

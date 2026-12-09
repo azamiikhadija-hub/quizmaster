@@ -1,42 +1,11 @@
 {
-  "common": {
-    "appName": "كويز ماستر",
-    "loading": "جارٍ التحميل...",
-    "error": "حدث خطأ ما",
-    "save": "حفظ",
-    "cancel": "إلغاء",
-    "back": "رجوع",
-    "score": "النتيجة",
-    "date": "التاريخ",
-    "pseudo": "الاسم المستعار"
-  },
-  "nav": {
-    "home": "الرئيسية",
-    "catalogue": "الاختبارات",
-    "create": "إنشاء اختبار",
-    "results": "النتائج",
-    "history": "السجل",
-    "darkMode": "الوضع الداكن",
-    "lightMode": "الوضع الفاتح",
-    "menu": "القائمة"
-  },
-  "resultats": {
-    "title": "نتائج الجولة",
-    "noResult": "لا توجد نتيجة حديثة. ابدأ اختبارًا من القائمة.",
-    "successRate": "نسبة النجاح",
-    "summary": "ملخص الإجابات",
-    "question": "السؤال",
-    "correct": "إجابة صحيحة",
-    "incorrect": "إجابة خاطئة",
-    "noAnswer": "بدون إجابة",
-    "replay": "إعادة اللعب",
-    "backCatalogue": "العودة إلى القائمة"
-  },
-  "historique": {
-    "title": "سجل الجولات",
-    "empty": "لا توجد جولات مسجلة حاليًا.",
-    "clear": "مسح السجل",
-    "quiz": "الاختبار",
-    "result": "النتيجة"
-  }
+  "common": {},
+  "nav": {},
+  "home": {},
+  "catalogue": {},
+  "classement": {},
+  "creer": {},
+  "quiz": {},
+  "resultats": {},
+  "historique": {}
 }
