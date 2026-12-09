@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { QuizService } from './services/quiz.service';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet],
   templateUrl: './app.html',
+  styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('quizmaster');
+  protected title = 'quizmaster';
+
+  private quizService = inject(QuizService);
+
+  constructor() {
+    this.quizService.charger();
+  }
 }
