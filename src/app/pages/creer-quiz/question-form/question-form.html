@@ -19,19 +19,4 @@
       </div>
     }
   </div>
-
-  @if (group().touched) {
-    @if (group().get('enonce')?.hasError('required')) {
-      <small>L'énoncé est obligatoire.</small>
-    }
-    @if (group().hasError('choixVides')) {
-      <small>Les 4 choix doivent être remplis.</small>
-    }
-    @if (group().hasError('choixDoublons')) {
-      <small>Les 4 choix doivent être distincts.</small>
-    }
-    @if (group().hasError('bonneReponseManquante')) {
-      <small>Veuillez sélectionner la bonne réponse.</small>
-    }
-  }
 </div>
