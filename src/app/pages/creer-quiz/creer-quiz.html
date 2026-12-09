@@ -1,15 +1,21 @@
 <section class="creer">
   <h1>Créer un quiz</h1>
 
-  <form [formGroup]="form">
+  <form [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
     <div class="champ">
       <label for="titre">Titre</label>
       <input id="titre" type="text" formControlName="titre" />
+      @if (form.get('titre')?.invalid && form.get('titre')?.touched) {
+        <small>Le titre est requis (au moins 3 caractères).</small>
+      }
     </div>
 
     <div class="champ">
       <label for="categorie">Catégorie</label>
       <input id="categorie" type="text" formControlName="categorie" />
+      @if (form.get('categorie')?.invalid && form.get('categorie')?.touched) {
+        <small>La catégorie est requise.</small>
+      }
     </div>
 
     <div class="champ">
@@ -23,6 +29,10 @@
 
     <h2>Questions ({{ questions.length }})</h2>
 
+    @if (questions.hasError('minQuestions')) {
+      <p>Le quiz doit contenir au moins 5 questions.</p>
+    }
+
     @for (q of questions.controls; track $index) {
       <app-question-form
         [group]="q"
@@ -34,5 +44,6 @@
     }
 
     <button type="button" (click)="ajouterQuestion()">+ Ajouter une question</button>
+    <button type="submit">Enregistrer le quiz</button>
   </form>
 </section>
