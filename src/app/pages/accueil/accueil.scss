@@ -1,0 +1,249 @@
+:host {
+  display: block;
+}
+
+.accueil {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f7fc;
+}
+
+/* ---------- Navbar ---------- */
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--qm-border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+/* Recadrage du chapeau dans logo.png (image non modifiee) */
+.logo__cap {
+  position: relative;
+  display: block;
+  width: 46px;
+  aspect-ratio: 465 / 320;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    width: 330%;
+    max-width: none;
+    left: -112.9%;
+    top: -64.1%;
+    mix-blend-mode: multiply;
+  }
+}
+
+.logo__texte {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+
+  .q {
+    color: #1b1245;
+  }
+
+  .m {
+    color: #5b2fe0;
+  }
+}
+
+.langue {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  color: #1b1245;
+  background: #f3f1fb;
+  border-radius: 14px;
+
+  select {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    appearance: none;
+    padding-inline-end: 0.9rem;
+  }
+}
+
+.langue__globe {
+  width: 20px;
+  height: 20px;
+}
+
+.langue__fleche {
+  position: absolute;
+  inset-inline-end: 0.7rem;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+  text-align: center;
+}
+
+.hero__titre {
+  margin: 0;
+  font-size: clamp(2.6rem, 11vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+
+  .quiz {
+    color: #1b1245;
+  }
+
+  .master {
+    color: #5b2fe0;
+  }
+}
+
+/* Recadrage de logo.png : chapeau + titre (image non modifiee) */
+.hero__logo {
+  position: relative;
+  display: block;
+  width: clamp(260px, 60vw, 700px);
+  aspect-ratio: 1285 / 550;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    width: 119.5%;
+    max-width: none;
+    left: -10.1%;
+    top: -37.3%;
+    mix-blend-mode: multiply;
+  }
+}
+
+.hero__slogan {
+  margin: 0.75rem 0 2.5rem;
+  font-size: clamp(1.05rem, 4.2vw, 2.25rem);
+  font-weight: 500;
+  color: #1b1245;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 60px;
+  padding: 0 1.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid #5b2fe0;
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn__texte {
+  flex: 1;
+  text-align: center;
+}
+
+.btn__icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.btn--plein {
+  color: #ffffff;
+  background: #5b2fe0;
+  box-shadow: 0 10px 24px rgba(91, 47, 224, 0.3);
+
+  &:hover {
+    background: #4a24c4;
+    border-color: #4a24c4;
+  }
+}
+
+.btn--contour {
+  color: #5b2fe0;
+  background: #ffffff;
+
+  &:hover {
+    background: #f3f1fb;
+  }
+}
+
+/* En arabe, les fleches se retournent */
+.accueil[dir='rtl'] .btn__fleche {
+  transform: scaleX(-1);
+}
+
+/* ---------- Grand ecran ---------- */
+@media (min-width: 900px) {
+  .barre {
+    height: 90px;
+    padding: 0 2.5rem;
+  }
+
+  .logo__cap {
+    width: 64px;
+  }
+
+  .logo__texte {
+    font-size: 1.75rem;
+  }
+
+  .hero__slogan {
+    white-space: nowrap;
+  }
+
+  .btn {
+    min-height: 78px;
+    font-size: 1.3rem;
+  }
+
+  .btn--plein {
+    min-width: 360px;
+  }
+
+  .btn--contour {
+    min-width: 315px;
+  }
+}
+
+/* ---------- Mobile : boutons empiles ---------- */
+@media (max-width: 520px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 360px;
+  }
+}
