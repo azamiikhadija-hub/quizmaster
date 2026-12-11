@@ -1,0 +1,42 @@
+<header class="navbar">
+  <div class="navbar-brand">
+    <a routerLink="/" (click)="fermerMenu()">{{ 'common.appName' | t }}</a>
+  </div>
+
+  <button
+    type="button"
+    class="burger-btn"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOuvert()"
+  >
+    ☰ {{ 'nav.menu' | t }}
+  </button>
+
+  <nav class="navbar-links" [class.open]="menuOuvert()">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
+      {{ 'nav.home' | t }}
+    </a>
+    <a routerLink="/catalogue" routerLinkActive="active" (click)="fermerMenu()">
+      {{ 'nav.catalogue' | t }}
+    </a>
+    <a routerLink="/creer" routerLinkActive="active" (click)="fermerMenu()">
+      {{ 'nav.create' | t }}
+    </a>
+    <a routerLink="/quiz/1" routerLinkActive="active" (click)="fermerMenu()">
+      Quiz
+    </a>
+    <a routerLink="/resultats" routerLinkActive="active" (click)="fermerMenu()">
+      {{ 'nav.results' | t }}
+    </a>
+    <a routerLink="/historique" routerLinkActive="active" (click)="fermerMenu()">
+      {{ 'nav.history' | t }}
+    </a>
+  </nav>
+
+  <div class="navbar-actions">
+    <button type="button" class="theme-btn" (click)="toggleTheme()">
+      {{ modeSombre() ? ('nav.lightMode' | t) : ('nav.darkMode' | t) }}
+    </button>
+    <app-langue-selector />
+  </div>
+</header>

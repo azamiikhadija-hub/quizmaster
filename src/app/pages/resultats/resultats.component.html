@@ -1,0 +1,44 @@
+<section class="resultats-page">
+  <h1>{{ 'resultats.title' | t }}</h1>
+
+  @if (resultat(); as res) {
+    <div class="summary-card">
+      <p><strong>{{ 'common.pseudo' | t }} :</strong> {{ res.pseudo }}</p>
+      <p><strong>{{ 'historique.quiz' | t }} :</strong> {{ res.quizTitre }}</p>
+      <p><strong>{{ 'common.score' | t }} :</strong> {{ res.score }} / {{ res.total }}</p>
+      <p><strong>{{ 'resultats.successRate' | t }} :</strong> {{ tauxPourcent() }}%</p>
+    </div>
+
+    <h2>{{ 'resultats.summary' | t }}</h2>
+    <ul class="reponses-list">
+      @for (rep of res.reponses; track rep.questionId; let i = $index) {
+        <li [class.ok]="rep.correcte" [class.ko]="!rep.correcte">
+          <span>{{ 'resultats.question' | t }} #{{ i + 1 }}</span>
+          <strong>
+            @if (rep.correcte) {
+              {{ 'resultats.correct' | t }}
+            } @else if (rep.indexChoisi === null) {
+              {{ 'resultats.noAnswer' | t }}
+            } @else {
+              {{ 'resultats.incorrect' | t }}
+            }
+          </strong>
+        </li>
+      }
+    </ul>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" (click)="rejouer()">
+        {{ 'resultats.replay' | t }}
+      </button>
+      <a routerLink="/catalogue" class="btn-secondary">
+        {{ 'resultats.backCatalogue' | t }}
+      </a>
+    </div>
+  } @else {
+    <p class="empty-msg">{{ 'resultats.noResult' | t }}</p>
+    <a routerLink="/catalogue" class="btn-secondary">
+      {{ 'resultats.backCatalogue' | t }}
+    </a>
+  }
+</section>
