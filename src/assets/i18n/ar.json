@@ -38,5 +38,31 @@
     "clear": "مسح السجل",
     "quiz": "الاختبار",
     "result": "النتيجة"
+  },
+  "creerQuiz": {
+    "title": "إنشاء اختبار",
+    "titreLabel": "العنوان",
+    "titreError": "العنوان مطلوب (3 أحرف على الأقل).",
+    "categorieLabel": "الفئة",
+    "categorieError": "الفئة مطلوبة.",
+    "difficulteLabel": "الصعوبة",
+    "difficultes": {
+      "facile": "سهل",
+      "moyen": "متوسط",
+      "difficile": "صعب"
+    },
+    "questionsTitle": "الأسئلة",
+    "minQuestionsError": "يجب أن يحتوي الاختبار على 5 أسئلة على الأقل.",
+    "emptyQuestions": "لا توجد أسئلة. أضف 5 أسئلة على الأقل.",
+    "addQuestion": "+ إضافة سؤال",
+    "submit": "حفظ الاختبار",
+    "questionHeading": "سؤال",
+    "deleteQuestion": "حذف",
+    "enoncePlaceholder": "نص السؤال",
+    "choixPlaceholder": "خيار",
+    "enonceError": "نص السؤال إجباري.",
+    "choixVidesError": "يجب تعبئة الخيارات الأربعة.",
+    "choixDoublonsError": "يجب أن تكون الخيارات الأربعة مختلفة.",
+    "bonneReponseError": "يرجى اختيار الإجابة الصحيحة."
   }
 }

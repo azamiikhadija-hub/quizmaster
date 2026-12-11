@@ -1,36 +1,47 @@
 <section class="creer">
-  <h1>Créer un quiz</h1>
+  <h1>{{ 'creerQuiz.title' | t }}</h1>
+
+  <div class="json-actions">
+    <button type="button" (click)="exporterJson()">Export JSON</button>
+    <label class="import-btn">
+      Import JSON
+      <input type="file" accept=".json,application/json" (change)="importerJson($event)" hidden />
+    </label>
+    @if (importError) {
+      <small>{{ importError }}</small>
+    }
+  </div>
 
   <form [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
     <div class="champ">
-      <label for="titre">Titre</label>
+      <label for="titre">{{ 'creerQuiz.titreLabel' | t }}</label>
       <input id="titre" type="text" formControlName="titre" />
       @if (form.get('titre')?.invalid && form.get('titre')?.touched) {
-        <small>Le titre est requis (au moins 3 caractères).</small>
+        <small>{{ 'creerQuiz.titreError' | t }}</small>
       }
     </div>
 
     <div class="champ">
-      <label for="categorie">Catégorie</label>
+      <label for="categorie">{{ 'creerQuiz.categorieLabel' | t }}</label>
       <input id="categorie" type="text" formControlName="categorie" />
       @if (form.get('categorie')?.invalid && form.get('categorie')?.touched) {
-        <small>La catégorie est requise.</small>
+        <small>{{ 'creerQuiz.categorieError' | t }}</small>
       }
     </div>
 
     <div class="champ">
-      <label for="difficulte">Difficulté</label>
+      <label for="difficulte">{{ 'creerQuiz.difficulteLabel' | t }}</label>
       <select id="difficulte" formControlName="difficulte">
         @for (d of difficultes; track d) {
-          <option [value]="d">{{ d }}</option>
+          <option [value]="d">{{ ('creerQuiz.difficultes.' + d) | t }}</option>
         }
       </select>
     </div>
 
-    <h2>Questions ({{ questions.length }})</h2>
+    <h2>{{ 'creerQuiz.questionsTitle' | t }} ({{ questions.length }})</h2>
 
     @if (questions.hasError('minQuestions')) {
-      <p>Le quiz doit contenir au moins 5 questions.</p>
+      <p>{{ 'creerQuiz.minQuestionsError' | t }}</p>
     }
 
     @for (q of questions.controls; track $index) {
@@ -40,10 +51,14 @@
         (supprimer)="supprimerQuestion($index)"
       />
     } @empty {
-      <p>Aucune question. Ajoutez-en au moins 5.</p>
+      <p>{{ 'creerQuiz.emptyQuestions' | t }}</p>
     }
 
-    <button type="button" (click)="ajouterQuestion()">+ Ajouter une question</button>
-    <button type="submit">Enregistrer le quiz</button>
+    <div class="actions-bas">
+      <button type="button" (click)="ajouterQuestion()">
+        {{ 'creerQuiz.addQuestion' | t }}
+      </button>
+      <button type="submit">{{ 'creerQuiz.submit' | t }}</button>
+    </div>
   </form>
 </section>
