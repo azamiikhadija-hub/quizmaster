@@ -19,11 +19,11 @@ export const routes: Routes = [
   },
   {
     path: 'resultats',
-    loadComponent: () => import('./pages/resultats/resultats').then(m => m.Resultats)
+    loadComponent: () => import('./pages/resultats/resultats.component').then(m => m.ResultatsComponent)
   },
   {
     path: 'historique',
-    loadComponent: () => import('./pages/historique/historique').then(m => m.Historique)
+    loadComponent: () => import('./pages/historique/historique.component').then(m => m.HistoriqueComponent)
   },
   { path: '**', redirectTo: '' }
 ];
