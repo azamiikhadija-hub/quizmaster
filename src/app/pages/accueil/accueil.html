@@ -1,42 +1,10 @@
-﻿<section class="accueil" [attr.dir]="i18n.dir()">
-  <header class="barre">
-    <a class="logo" routerLink="/">
-      @if (logoDisponible()) {
-        <span class="logo__cap">
-          <img src="logo.png" alt="" (error)="logoDisponible.set(false)" />
-        </span>
-      }
-      <span class="logo__texte"><span class="q">Quiz</span><span class="m">Master</span></span>
-    </a>
-
-    <label class="langue">
-      <svg class="langue__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
-      </svg>
-      <select (change)="changerLangue($event)" aria-label="Langue">
-        <option value="fr" [selected]="i18n.lang() === 'fr'">FR</option>
-        <option value="en" [selected]="i18n.lang() === 'en'">EN</option>
-        <option value="ar" [selected]="i18n.lang() === 'ar'">AR</option>
-      </select>
-      <svg class="langue__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 9l6 6 6-6" />
-      </svg>
-    </label>
-  </header>
-
+﻿<section class="accueil">
   <main class="hero">
     <h1 class="hero__titre">
-      @if (logoDisponible()) {
-        <span class="hero__logo">
-          <img src="logo.png" alt="QuizMaster" (error)="logoDisponible.set(false)" />
-        </span>
-      } @else {
-        <span class="quiz">Quiz</span><span class="master">Master</span>
-      }
+      <img class="hero__logo" src="logo.png" alt="QuizMaster" />
     </h1>
 
-    <p class="hero__slogan">{{ t('home.sousTitre') }}</p>
+    <p class="hero__slogan">{{ i18n.t('home.sousTitre') }}</p>
 
     <div class="hero__actions">
       <a class="btn btn--plein" routerLink="/catalogue">
@@ -44,7 +12,7 @@
           <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" />
           <path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
         </svg>
-        <span class="btn__texte">{{ t('home.btnCatalogue') }}</span>
+        <span class="btn__texte">{{ i18n.t('home.btnCatalogue') }}</span>
         <svg class="btn__icone btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
@@ -54,7 +22,7 @@
         <svg class="btn__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14" />
         </svg>
-        <span class="btn__texte">{{ t('home.btnCreer') }}</span>
+        <span class="btn__texte">{{ i18n.t('home.btnCreer') }}</span>
         <svg class="btn__icone btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
