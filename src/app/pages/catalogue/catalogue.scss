@@ -1,0 +1,57 @@
+﻿:host {
+  display: block;
+}
+
+.catalogue {
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  background: #f8f7fc;
+}
+
+.catalogue__entete {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.catalogue__titre {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 800;
+  color: #1b1245;
+}
+
+.catalogue__intro {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: var(--qm-text-muted);
+}
+
+.catalogue__grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.catalogue__vide {
+  text-align: center;
+  color: var(--qm-text-muted);
+}
+
+@media (min-width: 640px) {
+  .catalogue__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .catalogue {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .catalogue__grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

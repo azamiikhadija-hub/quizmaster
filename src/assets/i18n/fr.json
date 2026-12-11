@@ -7,7 +7,16 @@
     "btnCatalogue": "Voir le catalogue",
     "btnCreer": "Créer un quiz"
   },
-  "catalogue": {},
+  "catalogue": {
+    "titre": "Catalogue des quiz",
+    "intro": "Choisis un quiz et lance-toi !",
+    "questions": "questions",
+    "jouer": "Jouer",
+    "facile": "Facile",
+    "moyen": "Moyen",
+    "difficile": "Difficile",
+    "vide": "Aucun quiz disponible pour le moment."
+  },
   "classement": {},
   "creer": {},
   "quiz": {},
