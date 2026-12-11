@@ -38,5 +38,31 @@
     "clear": "Clear history",
     "quiz": "Quiz",
     "result": "Result"
+  },
+  "creerQuiz": {
+    "title": "Create a Quiz",
+    "titreLabel": "Title",
+    "titreError": "Title is required (at least 3 characters).",
+    "categorieLabel": "Category",
+    "categorieError": "Category is required.",
+    "difficulteLabel": "Difficulty",
+    "difficultes": {
+      "facile": "Easy",
+      "moyen": "Medium",
+      "difficile": "Hard"
+    },
+    "questionsTitle": "Questions",
+    "minQuestionsError": "The quiz must contain at least 5 questions.",
+    "emptyQuestions": "No questions. Add at least 5.",
+    "addQuestion": "+ Add a question",
+    "submit": "Save quiz",
+    "questionHeading": "Question",
+    "deleteQuestion": "Delete",
+    "enoncePlaceholder": "Question statement",
+    "choixPlaceholder": "Option",
+    "enonceError": "Question statement is required.",
+    "choixVidesError": "All 4 options must be filled in.",
+    "choixDoublonsError": "All 4 options must be distinct.",
+    "bonneReponseError": "Please select the correct answer."
   }
 }

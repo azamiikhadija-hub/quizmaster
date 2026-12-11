@@ -38,5 +38,31 @@
     "clear": "Effacer l'historique",
     "quiz": "Quiz",
     "result": "Résultat"
+  },
+  "creerQuiz": {
+    "title": "Créer un quiz",
+    "titreLabel": "Titre",
+    "titreError": "Le titre est requis (au moins 3 caractères).",
+    "categorieLabel": "Catégorie",
+    "categorieError": "La catégorie est requise.",
+    "difficulteLabel": "Difficulté",
+    "difficultes": {
+      "facile": "Facile",
+      "moyen": "Moyen",
+      "difficile": "Difficile"
+    },
+    "questionsTitle": "Questions",
+    "minQuestionsError": "Le quiz doit contenir au moins 5 questions.",
+    "emptyQuestions": "Aucune question. Ajoutez-en au moins 5.",
+    "addQuestion": "+ Ajouter une question",
+    "submit": "Enregistrer le quiz",
+    "questionHeading": "Question",
+    "deleteQuestion": "Supprimer",
+    "enoncePlaceholder": "Énoncé de la question",
+    "choixPlaceholder": "Choix",
+    "enonceError": "L'énoncé est obligatoire.",
+    "choixVidesError": "Les 4 choix doivent être remplis.",
+    "choixDoublonsError": "Les 4 choix doivent être distincts.",
+    "bonneReponseError": "Veuillez sélectionner la bonne réponse."
   }
 }
