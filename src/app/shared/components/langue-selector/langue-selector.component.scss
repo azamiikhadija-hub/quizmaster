@@ -1,0 +1,22 @@
+.lang-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.lang-btn.active {
+  opacity: 1;
+  font-weight: 700;
+  text-decoration: underline;
+}

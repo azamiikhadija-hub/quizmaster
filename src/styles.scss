@@ -1,32 +1,38 @@
-﻿/* ==========================================================
-   QuizMaster : styles globaux et palette de couleurs
-   Utilisation : color: var(--qm-primary);
-   ========================================================== */
+:root,
+:root[data-theme='light'] {
+  --bg-color: #f8fafc;
+  --surface-color: #ffffff;
+  --text-color: #0f172a;
+  --border-color: #cbd5e1;
+  --accent-color: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+}
 
+:root[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --surface-color: #1e293b;
+  --text-color: #f8fafc;
+  --border-color: #334155;
+  --accent-color: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.2);
+}
+
+/* Palette QuizMaster (partie C) */
 :root {
-  /* Couleurs principales */
   --qm-primary: #5b4bdb;
   --qm-primary-dark: #4435b5;
   --qm-primary-light: #ece9ff;
   --qm-accent: #ff8a3d;
-
-  /* Fonds et textes */
   --qm-bg: #f6f7fb;
   --qm-surface: #ffffff;
   --qm-text: #1f2340;
   --qm-text-muted: #6b7090;
   --qm-border: #e2e4ef;
-
-  /* États */
   --qm-success: #1f9d63;
   --qm-danger: #d93f4c;
-
-  /* Difficulté */
   --qm-facile: #1f9d63;
   --qm-moyen: #e8a317;
   --qm-difficile: #d93f4c;
-
-  /* Forme */
   --qm-radius: 14px;
   --qm-shadow: 0 6px 20px rgba(31, 35, 64, 0.08);
 }
@@ -37,10 +43,22 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: var(--qm-bg);
-  color: var(--qm-text);
-  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  line-height: 1.5;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[dir='rtl'] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir='ltr'] body {
+  direction: ltr;
+  text-align: left;
 }
