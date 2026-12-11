@@ -1,58 +1,58 @@
 {
-    "common":  {
-                   "appName":  "QuizMaster",
-                   "loading":  "Chargement...",
-                   "error":  "Une erreur est survenue",
-                   "save":  "Enregistrer",
-                   "cancel":  "Annuler",
-                   "back":  "Retour",
-                   "score":  "Score",
-                   "date":  "Date",
-                   "pseudo":  "Pseudo"
-               },
-    "nav":  {
-                "home":  "Accueil",
-                "catalogue":  "Catalogue",
-                "create":  "Cr├®er un quiz",
-                "results":  "R├®sultats",
-                "history":  "Historique",
-                "darkMode":  "Mode sombre",
-                "lightMode":  "Mode clair",
-                "menu":  "Menu"
-            },
-    "resultats":  {
-                      "title":  "R├®sultats de la partie",
-                      "noResult":  "Aucun r├®sultat r├®cent disponible. Lance une partie depuis le catalogue.",
-                      "successRate":  "Taux de r├®ussite",
-                      "summary":  "R├®capitulatif des r├®ponses",
-                      "question":  "Question",
-                      "correct":  "Bonne r├®ponse",
-                      "incorrect":  "Mauvaise r├®ponse",
-                      "noAnswer":  "Sans r├®ponse",
-                      "replay":  "Rejouer ce quiz",
-                      "backCatalogue":  "Retour au catalogue"
-                  },
-    "historique":  {
-                       "title":  "Historique des parties",
-                       "empty":  "Aucune partie enregistr├®e pour le moment.",
-                       "clear":  "Effacer l\u0027historique",
-                       "quiz":  "Quiz",
-                       "result":  "R├®sultat"
-                   },
-    "home":  {
-                 "titre":  "QuizMaster",
-                 "sousTitre":  "Testez vos connaissances, créez vos quiz !",
-                 "btnCatalogue":  "Voir le catalogue",
-                 "btnCreer":  "Créer un quiz"
-             },
-    "catalogue":  {
-                      "titre":  "Catalogue des quiz",
-                      "intro":  "Choisis un quiz et lance-toi !",
-                      "questions":  "questions",
-                      "jouer":  "Jouer",
-                      "facile":  "Facile",
-                      "moyen":  "Moyen",
-                      "difficile":  "Difficile",
-                      "vide":  "Aucun quiz disponible pour le moment."
-                  }
+  "common": {
+    "appName": "QuizMaster",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "score": "Score",
+    "date": "Date",
+    "pseudo": "Pseudo"
+  },
+  "nav": {
+    "home": "Accueil",
+    "catalogue": "Catalogue",
+    "create": "Créer un quiz",
+    "results": "Résultats",
+    "history": "Historique",
+    "darkMode": "Mode sombre",
+    "lightMode": "Mode clair",
+    "menu": "Menu"
+  },
+  "resultats": {
+    "title": "Résultats de la partie",
+    "noResult": "Aucun résultat récent disponible. Lance une partie depuis le catalogue.",
+    "successRate": "Taux de réussite",
+    "summary": "Récapitulatif des réponses",
+    "question": "Question",
+    "correct": "Bonne réponse",
+    "incorrect": "Mauvaise réponse",
+    "noAnswer": "Sans réponse",
+    "replay": "Rejouer ce quiz",
+    "backCatalogue": "Retour au catalogue"
+  },
+  "historique": {
+    "title": "Historique des parties",
+    "empty": "Aucune partie enregistrée pour le moment.",
+    "clear": "Effacer l'historique",
+    "quiz": "Quiz",
+    "result": "Résultat"
+  },
+  "home": {
+    "titre": "QuizMaster",
+    "sousTitre": "Testez vos connaissances, cr\u00e9ez vos quiz !",
+    "btnCatalogue": "Voir le catalogue",
+    "btnCreer": "Cr\u00e9er un quiz"
+  },
+  "catalogue": {
+    "titre": "Catalogue des quiz",
+    "intro": "Choisis un quiz et lance-toi !",
+    "questions": "questions",
+    "jouer": "Jouer",
+    "facile": "Facile",
+    "moyen": "Moyen",
+    "difficile": "Difficile",
+    "vide": "Aucun quiz disponible pour le moment."
+  }
 }
