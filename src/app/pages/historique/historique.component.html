@@ -1,0 +1,37 @@
+<section class="historique-page">
+  <div class="header-row">
+    <h1>{{ 'historique.title' | t }}</h1>
+    @if (historiqueService.liste().length > 0) {
+      <button type="button" class="btn-clear" (click)="effacerTout()">
+        {{ 'historique.clear' | t }}
+      </button>
+    }
+  </div>
+
+  @if (historiqueService.liste().length > 0) {
+    <div class="table-wrap">
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>{{ 'historique.quiz' | t }}</th>
+            <th>{{ 'common.pseudo' | t }}</th>
+            <th>{{ 'historique.result' | t }}</th>
+            <th>{{ 'common.date' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of historiqueService.liste(); track item.id) {
+            <tr>
+              <td>{{ item.quizTitre }}</td>
+              <td>{{ item.pseudo }}</td>
+              <td>{{ item.score }} / {{ item.total }} ({{ item.tauxReussite }}%)</td>
+              <td>{{ item.date | date:'short' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>{{ 'historique.empty' | t }}</p>
+  }
+</section>
