@@ -54,5 +54,12 @@
     "moyen": "Moyen",
     "difficile": "Difficile",
     "vide": "Aucun quiz disponible pour le moment."
+  },
+  "classement": {
+    "titre": "Classement",
+    "rang": "Rang",
+    "pseudo": "Pseudo",
+    "score": "Score",
+    "vide": "Aucun score pour le moment."
   }
 }

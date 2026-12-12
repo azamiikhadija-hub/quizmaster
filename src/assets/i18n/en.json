@@ -54,5 +54,12 @@
     "moyen": "Medium",
     "difficile": "Hard",
     "vide": "No quiz available yet."
+  },
+  "classement": {
+    "titre": "Leaderboard",
+    "rang": "Rank",
+    "pseudo": "Nickname",
+    "score": "Score",
+    "vide": "No scores yet."
   }
 }
