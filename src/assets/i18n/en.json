@@ -53,7 +53,7 @@
     "facile": "Easy",
     "moyen": "Medium",
     "difficile": "Hard",
-    "vide": "No quiz available yet."
+    "filtreCategorie": "Category", "filtreDifficulte": "Difficulty", "toutes": "All", "vide": "No quiz available yet."
   },
   "classement": {
     "titre": "Leaderboard",

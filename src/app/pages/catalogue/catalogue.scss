@@ -4,39 +4,102 @@
 
 .catalogue {
   min-height: 100vh;
-  padding: 2rem 1rem 3rem;
+  padding: 1rem 1rem 2rem;
   background: #f8f7fc;
 }
 
 .catalogue__entete {
   max-width: 1100px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1rem;
   text-align: center;
 }
 
 .catalogue__titre {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin: 0 0 0.25rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
   font-weight: 800;
   color: #1b1245;
 }
 
 .catalogue__intro {
   margin: 0;
-  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
   color: var(--qm-text-muted);
+}
+
+.catalogue__filtres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto 1.25rem;
+}
+
+.filtre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 240px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1b1245;
+
+  select {
+    appearance: base-select;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1b1245;
+    background: #ffffff;
+    border: 1px solid var(--qm-border);
+    border-radius: 12px;
+  }
+
+  select::picker(select) {
+    appearance: base-select;
+    padding: 0.25rem;
+    background: #ffffff;
+    border: 1px solid var(--qm-border);
+    border-radius: 12px;
+  }
+
+  option {
+    padding: 0.6rem 0.9rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1b1245;
+    border-radius: 8px;
+  }
+
+  option::checkmark {
+    display: none;
+  }
+
+  option:hover {
+    background: #ece9ff;
+  }
+
+  option:checked {
+    background: #d9ceff;
+    font-weight: 700;
+  }
 }
 
 .catalogue__grille {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1rem;
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .catalogue__vide {
+  margin: 1rem 0 0;
   text-align: center;
+  font-size: 1.2rem;
   color: var(--qm-text-muted);
 }
 
@@ -48,7 +111,7 @@
 
 @media (min-width: 1000px) {
   .catalogue {
-    padding: 3rem 2rem 4rem;
+    padding: 1.5rem 2rem 2.5rem;
   }
 
   .catalogue__grille {

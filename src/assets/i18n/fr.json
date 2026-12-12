@@ -53,7 +53,7 @@
     "facile": "Facile",
     "moyen": "Moyen",
     "difficile": "Difficile",
-    "vide": "Aucun quiz disponible pour le moment."
+    "filtreCategorie": "Cat\u00e9gorie", "filtreDifficulte": "Difficult\u00e9", "toutes": "Toutes", "vide": "Aucun quiz disponible pour le moment."
   },
   "classement": {
     "titre": "Classement",
