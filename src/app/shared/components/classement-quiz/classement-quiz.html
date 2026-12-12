@@ -1,0 +1,26 @@
+﻿<section class="classement">
+  <h3 class="classement__titre">{{ i18n.t('classement.titre') }}</h3>
+
+  @if (entrees().length > 0) {
+    <table class="classement__table">
+      <thead>
+        <tr>
+          <th>{{ i18n.t('classement.rang') }}</th>
+          <th>{{ i18n.t('classement.pseudo') }}</th>
+          <th>{{ i18n.t('classement.score') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of entrees(); track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ e.pseudo }}</td>
+            <td>{{ e.score }}/{{ e.total }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="classement__vide">{{ i18n.t('classement.vide') }}</p>
+  }
+</section>

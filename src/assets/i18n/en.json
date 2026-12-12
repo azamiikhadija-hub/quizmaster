@@ -38,5 +38,28 @@
     "clear": "Clear history",
     "quiz": "Quiz",
     "result": "Result"
+  },
+  "home": {
+    "titre": "QuizMaster",
+    "sousTitre": "Test your knowledge, create your quizzes!",
+    "btnCatalogue": "Browse the catalogue",
+    "btnCreer": "Create a quiz"
+  },
+  "catalogue": {
+    "titre": "Quiz catalogue",
+    "intro": "Pick a quiz and get started!",
+    "questions": "questions",
+    "jouer": "Play",
+    "facile": "Easy",
+    "moyen": "Medium",
+    "difficile": "Hard",
+    "filtreCategorie": "Category", "filtreDifficulte": "Difficulty", "toutes": "All", "vide": "No quiz available yet."
+  },
+  "classement": {
+    "titre": "Leaderboard",
+    "rang": "Rank",
+    "pseudo": "Nickname",
+    "score": "Score",
+    "vide": "No scores yet."
   }
 }

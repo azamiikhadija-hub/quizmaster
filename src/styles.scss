@@ -17,6 +17,26 @@
   --accent-soft: rgba(59, 130, 246, 0.2);
 }
 
+/* Palette QuizMaster (partie C) */
+:root {
+  --qm-primary: #5b4bdb;
+  --qm-primary-dark: #4435b5;
+  --qm-primary-light: #ece9ff;
+  --qm-accent: #ff8a3d;
+  --qm-bg: #f6f7fb;
+  --qm-surface: #ffffff;
+  --qm-text: #1f2340;
+  --qm-text-muted: #6b7090;
+  --qm-border: #e2e4ef;
+  --qm-success: #1f9d63;
+  --qm-danger: #d93f4c;
+  --qm-facile: #1f9d63;
+  --qm-moyen: #e8a317;
+  --qm-difficile: #d93f4c;
+  --qm-radius: 14px;
+  --qm-shadow: 0 6px 20px rgba(31, 35, 64, 0.08);
+}
+
 *,
 *::before,
 *::after {

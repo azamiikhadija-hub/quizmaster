@@ -38,5 +38,28 @@
     "clear": "Effacer l'historique",
     "quiz": "Quiz",
     "result": "Résultat"
+  },
+  "home": {
+    "titre": "QuizMaster",
+    "sousTitre": "Testez vos connaissances, cr\u00e9ez vos quiz !",
+    "btnCatalogue": "Voir le catalogue",
+    "btnCreer": "Cr\u00e9er un quiz"
+  },
+  "catalogue": {
+    "titre": "Catalogue des quiz",
+    "intro": "Choisis un quiz et lance-toi !",
+    "questions": "questions",
+    "jouer": "Jouer",
+    "facile": "Facile",
+    "moyen": "Moyen",
+    "difficile": "Difficile",
+    "filtreCategorie": "Cat\u00e9gorie", "filtreDifficulte": "Difficult\u00e9", "toutes": "Toutes", "vide": "Aucun quiz disponible pour le moment."
+  },
+  "classement": {
+    "titre": "Classement",
+    "rang": "Rang",
+    "pseudo": "Pseudo",
+    "score": "Score",
+    "vide": "Aucun score pour le moment."
   }
 }
