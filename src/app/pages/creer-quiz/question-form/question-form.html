@@ -1,10 +1,16 @@
 <div class="question" [formGroup]="group()">
   <div class="entete">
-    <h3>Question {{ numero() }}</h3>
-    <button type="button" (click)="supprimer.emit()">Supprimer</button>
+    <h3>{{ 'creerQuiz.questionHeading' | t }} {{ numero() }}</h3>
+    <button type="button" (click)="supprimer.emit()">
+      {{ 'creerQuiz.deleteQuestion' | t }}
+    </button>
   </div>
 
-  <input type="text" formControlName="enonce" placeholder="Énoncé de la question" />
+  <input
+    type="text"
+    formControlName="enonce"
+    [placeholder]="'creerQuiz.enoncePlaceholder' | t"
+  />
 
   <div formArrayName="choix">
     @for (c of choix.controls; track $index) {
@@ -15,23 +21,27 @@
           [checked]="estChoisi($index)"
           (change)="choisir($index)"
         />
-        <input type="text" [formControlName]="$index" [placeholder]="'Choix ' + ($index + 1)" />
+        <input
+          type="text"
+          [formControlName]="$index"
+          [placeholder]="('creerQuiz.choixPlaceholder' | t) + ' ' + ($index + 1)"
+        />
       </div>
     }
   </div>
 
   @if (group().touched) {
     @if (group().get('enonce')?.hasError('required')) {
-      <small>L'énoncé est obligatoire.</small>
+      <small>{{ 'creerQuiz.enonceError' | t }}</small>
     }
     @if (group().hasError('choixVides')) {
-      <small>Les 4 choix doivent être remplis.</small>
+      <small>{{ 'creerQuiz.choixVidesError' | t }}</small>
     }
     @if (group().hasError('choixDoublons')) {
-      <small>Les 4 choix doivent être distincts.</small>
+      <small>{{ 'creerQuiz.choixDoublonsError' | t }}</small>
     }
     @if (group().hasError('bonneReponseManquante')) {
-      <small>Veuillez sélectionner la bonne réponse.</small>
+      <small>{{ 'creerQuiz.bonneReponseError' | t }}</small>
     }
   }
 </div>
