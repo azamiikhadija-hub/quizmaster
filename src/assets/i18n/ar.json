@@ -1,69 +1,94 @@
 {
-
-  "common": {
-    "appName": "كويز ماستر",
-    "loading": "جارٍ التحميل...",
-    "error": "حدث خطأ ما",
-    "save": "حفظ",
-    "cancel": "إلغاء",
-    "back": "رجوع",
-    "score": "النتيجة",
-    "date": "التاريخ",
-    "pseudo": "الاسم المستعار"
-  },
-  "nav": {
-    "home": "الرئيسية",
-    "catalogue": "الاختبارات",
-    "create": "إنشاء اختبار",
-    "results": "النتائج",
-    "history": "السجل",
-    "darkMode": "الوضع الداكن",
-    "lightMode": "الوضع الفاتح",
-    "menu": "القائمة"
-  },
-  "resultats": {
-    "title": "نتائج الجولة",
-    "noResult": "لا توجد نتيجة حديثة. ابدأ اختبارًا من القائمة.",
-    "successRate": "نسبة النجاح",
-    "summary": "ملخص الإجابات",
-    "question": "السؤال",
-    "correct": "إجابة صحيحة",
-    "incorrect": "إجابة خاطئة",
-    "noAnswer": "بدون إجابة",
-    "replay": "إعادة اللعب",
-    "backCatalogue": "العودة إلى القائمة"
-  },
-  "historique": {
-    "title": "سجل الجولات",
-    "empty": "لا توجد جولات مسجلة حاليًا.",
-    "clear": "مسح السجل",
-    "quiz": "الاختبار",
-    "result": "النتيجة"
-  },
-  "creerQuiz": {
-    "title": "إنشاء اختبار",
-    "titreLabel": "العنوان",
-    "titreError": "العنوان مطلوب (3 أحرف على الأقل).",
-    "categorieLabel": "الفئة",
-    "categorieError": "الفئة مطلوبة.",
-    "difficulteLabel": "الصعوبة",
-    "difficultes": {
-      "facile": "سهل",
-      "moyen": "متوسط",
-      "difficile": "صعب"
-    },
-    "questionsTitle": "الأسئلة",
-    "minQuestionsError": "يجب أن يحتوي الاختبار على 5 أسئلة على الأقل.",
-    "emptyQuestions": "لا توجد أسئلة. أضف 5 أسئلة على الأقل.",
-    "addQuestion": "+ إضافة سؤال",
-    "submit": "حفظ الاختبار",
-    "questionHeading": "سؤال",
-    "deleteQuestion": "حذف",
-    "enoncePlaceholder": "نص السؤال",
-    "choixPlaceholder": "خيار",
-    "enonceError": "نص السؤال إجباري.",
-    "choixVidesError": "يجب تعبئة الخيارات الأربعة.",
-    "choixDoublonsError": "يجب أن تكون الخيارات الأربعة مختلفة.",
-    "bonneReponseError": "يرجى اختيار الإجابة الصحيحة."
-  }
+    "common":  {
+                   "appName":  "كويز ماستر",
+                   "loading":  "جارٍ التحميل...",
+                   "error":  "حدث خطأ ما",
+                   "save":  "حفظ",
+                   "cancel":  "إلغاء",
+                   "back":  "رجوع",
+                   "score":  "النتيجة",
+                   "date":  "التاريخ",
+                   "pseudo":  "الاسم المستعار"
+               },
+    "nav":  {
+                "home":  "الرئيسية",
+                "catalogue":  "الاختبارات",
+                "create":  "إنشاء اختبار",
+                "results":  "النتائج",
+                "history":  "السجل",
+                "darkMode":  "الوضع الداكن",
+                "lightMode":  "الوضع الفاتح",
+                "menu":  "القائمة"
+            },
+    "resultats":  {
+                      "title":  "نتائج الجولة",
+                      "noResult":  "لا توجد نتيجة حديثة. ابدأ اختبارًا من القائمة.",
+                      "successRate":  "نسبة النجاح",
+                      "summary":  "ملخص الإجابات",
+                      "question":  "السؤال",
+                      "correct":  "إجابة صحيحة",
+                      "incorrect":  "إجابة خاطئة",
+                      "noAnswer":  "بدون إجابة",
+                      "replay":  "إعادة اللعب",
+                      "backCatalogue":  "العودة إلى القائمة"
+                  },
+    "historique":  {
+                       "title":  "سجل الجولات",
+                       "empty":  "لا توجد جولات مسجلة حاليًا.",
+                       "clear":  "مسح السجل",
+                       "quiz":  "الاختبار",
+                       "result":  "النتيجة"
+                   },
+    "creerQuiz":  {
+                      "title":  "إنشاء اختبار",
+                      "titreLabel":  "العنوان",
+                      "titreError":  "العنوان مطلوب (3 أحرف على الأقل).",
+                      "categorieLabel":  "الفئة",
+                      "categorieError":  "الفئة مطلوبة.",
+                      "difficulteLabel":  "الصعوبة",
+                      "difficultes":  {
+                                          "facile":  "سهل",
+                                          "moyen":  "متوسط",
+                                          "difficile":  "صعب"
+                                      },
+                      "questionsTitle":  "الأسئلة",
+                      "minQuestionsError":  "يجب أن يحتوي الاختبار على 5 أسئلة على الأقل.",
+                      "emptyQuestions":  "لا توجد أسئلة. أضف 5 أسئلة على الأقل.",
+                      "addQuestion":  "+ إضافة سؤال",
+                      "submit":  "حفظ الاختبار",
+                      "questionHeading":  "سؤال",
+                      "deleteQuestion":  "حذف",
+                      "enoncePlaceholder":  "نص السؤال",
+                      "choixPlaceholder":  "خيار",
+                      "enonceError":  "نص السؤال إجباري.",
+                      "choixVidesError":  "يجب تعبئة الخيارات الأربعة.",
+                      "choixDoublonsError":  "يجب أن تكون الخيارات الأربعة مختلفة.",
+                      "bonneReponseError":  "يرجى اختيار الإجابة الصحيحة."
+                  },
+    "home":  {
+                 "titre":  "QuizMaster",
+                 "sousTitre":  "اختبر معلوماتك وأنشئ اختباراتك الخاصة!",
+                 "btnCatalogue":  "تصفّح الاختبارات",
+                 "btnCreer":  "إنشاء اختبار جديد"
+             },
+    "catalogue":  {
+                      "titre":  "فهرس الاختبارات",
+                      "intro":  "اختر اختبارا وابدأ!",
+                      "questions":  "أسئلة",
+                      "jouer":  "ابدأ",
+                      "facile":  "سهل",
+                      "moyen":  "متوسط",
+                      "difficile":  "صعب",
+                      "filtreCategorie":  "الفئة",
+                      "filtreDifficulte":  "الصعوبة",
+                      "toutes":  "الكل",
+                      "vide":  "لا توجد اختبارات حاليا."
+                  },
+    "classement":  {
+                       "titre":  "الترتيب",
+                       "rang":  "المرتبة",
+                       "pseudo":  "الاسم المستعار",
+                       "score":  "النتيجة",
+                       "vide":  "لا توجد نتائج بعد."
+                   }
 }
