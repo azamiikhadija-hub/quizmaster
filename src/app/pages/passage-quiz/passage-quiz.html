@@ -1,73 +1,193 @@
-@if (!quiz()) {
-  <p class="message">Quiz introuvable ou en cours de chargement...</p>
-} @else if (!demarre()) {
-  <section class="carte">
-    <h2>{{ quiz()!.titre }}</h2>
-    <p>{{ total() }} questions · {{ quiz()!.tempsParQuestion }} s par question</p>
+@if (quiz(); as qz) {
+  <section class="passage-page">
+    <div class="passage-shell">
+      <header class="passage-header">
+        <div class="passage-title-block">
+          <div class="badges-row">
+            <span class="badge-mode" [class.badge-mode--exam]="estModeExam()">
+              {{ estModeExam() ? ('passage.modeExam' | t) : ('passage.modeTest' | t) }}
+            </span>
+            <span class="badge-id">{{ qz.id }}</span>
+          </div>
+          <h1>{{ qz.titre }}</h1>
+        </div>
 
-    <label for="pseudo">Ton pseudo</label>
-    <input
-      #champ
-      id="pseudo"
-      type="text"
-      class="champ-pseudo"
-      maxlength="15"
-      placeholder="Ex : Khadija"
-      [value]="pseudo()"
-      (input)="majPseudo(champ.value)"
-      (keyup.enter)="commencer()" />
-
-    @if (erreurPseudo()) {
-      <p class="erreur">{{ erreurPseudo() }}</p>
-    }
-
-    <button type="button" class="suivant" (click)="commencer()">Commencer</button>
-  </section>
-} @else if (termine()) {
-  <section class="carte fin">
-    <h2>Quiz terminé</h2>
-    <p class="score-final">{{ pseudo() }}, ton score : {{ score() }} / {{ total() }}</p>
-  </section>
-} @else if (question(); as q) {
-  <section class="carte">
-    <h2>{{ quiz()!.titre }}</h2>
-
-    <div class="infos">
-      <span>Question {{ index() + 1 }} / {{ total() }}</span>
-      <span>Score : {{ score() }}</span>
-      <span class="timer" [class.urgent]="timer.tempsRestant() <= 5">
-        {{ timer.tempsRestant() }} s
-      </span>
-    </div>
-
-    <app-barre-progression
-      [valeur]="index() + (repondu() ? 1 : 0)"
-      [max]="total()" />
-
-    @for (item of [q]; track item.id) {
-      <div class="question-bloc">
-        <p class="enonce">{{ item.enonce }}</p>
-
-        <div class="choix">
-          @for (c of item.choix; track $index) {
-            <button
-              type="button"
-              class="choix-btn"
-              [class.correct]="estCorrect($index)"
-              [class.faux]="estFaux($index)"
-              [disabled]="repondu()"
-              (click)="repondre($index)">
-              {{ c }}
+        @if (!termine()) {
+          <div class="passage-controls">
+            <div class="timer-pill" [class.urgent]="timer.tempsRestant() <= 5">
+              <span>⏱</span>
+              <strong>{{ timer.tempsRestant() }}s</strong>
+            </div>
+            <button type="button" class="btn-quit" (click)="quitterEvaluation()">
+              {{ 'passage.quit' | t }}
             </button>
+          </div>
+        }
+      </header>
+
+      @if (alerteAntiTriche()) {
+        <div class="anticheat-alert" role="alert">
+          <strong>⚠️ {{ 'passage.antiCheatTitle' | t }} :</strong>
+          <span>{{ alerteAntiTriche() }}</span>
+        </div>
+      }
+
+      @if (!termine()) {
+        <div class="progress-row">
+          <span>
+            {{ 'passage.questionLabel' | t }} {{ indexActuel() + 1 }} / {{ qz.questions.length }}
+          </span>
+          @if (estModeExam()) {
+            <span class="exam-guard-note">{{ 'passage.examFocusNotice' | t }}</span>
           }
         </div>
 
-        @if (repondu()) {
-          <button type="button" class="suivant" (click)="suivant()">
-            {{ estDerniere() ? 'Voir le résultat' : 'Suivant' }}
-          </button>
+        <app-barre-progression [valeur]="indexActuel() + 1" [max]="qz.questions.length" />
+
+        @if (questionCourante(); as q) {
+          <article class="question-card">
+            <h2 class="question-enonce">{{ q.enonce }}</h2>
+
+            <div class="choix-liste">
+              @for (choix of q.choix; track $index; let idx = $index) {
+                <button
+                  type="button"
+                  class="choix-btn"
+                  [disabled]="questionVerrouilleeTest()"
+                  [class.selected]="reponseCourante() === idx"
+                  [class.correct]="
+                    afficherFeedbackImmediat() &&
+                    reponseCourante() !== null &&
+                    idx === q.indexBonneReponse
+                  "
+                  [class.faux]="
+                    afficherFeedbackImmediat() &&
+                    reponseCourante() === idx &&
+                    idx !== q.indexBonneReponse
+                  "
+                  (click)="choisirReponse(idx)"
+                >
+                  <span class="choix-lettre">{{ ['A', 'B', 'C', 'D'][idx] ?? idx + 1 }}</span>
+                  <span class="choix-texte">{{ choix }}</span>
+                </button>
+              }
+            </div>
+
+            @if (afficherFeedbackImmediat() && reponseCourante() !== null) {
+              <div
+                class="feedback-box"
+                [class.feedback-box--ok]="reponseCourante() === q.indexBonneReponse"
+                [class.feedback-box--ko]="reponseCourante() !== q.indexBonneReponse"
+              >
+                <p class="feedback-status">
+                  {{
+                    reponseCourante() === q.indexBonneReponse
+                      ? ('passage.goodAnswer' | t)
+                      : ('passage.badAnswer' | t)
+                  }}
+                </p>
+                <p class="feedback-explication">
+                  <strong>{{ 'passage.explanationLabel' | t }} :</strong>
+                  {{ explicationQuestion(q) }}
+                </p>
+              </div>
+            }
+
+            <div class="actions-nav">
+              @if (peutRevenirEnArriere()) {
+                <button type="button" class="btn-prev" (click)="questionPrecedente()">
+                  {{ 'passage.previous' | t }}
+                </button>
+              }
+
+              <button type="button" class="btn-next" (click)="questionSuivante()">
+                {{
+                  estDerniereQuestion()
+                    ? (estModeExam() ? ('passage.submitExam' | t) : ('passage.finishTest' | t))
+                    : ('passage.next' | t)
+                }}
+              </button>
+            </div>
+          </article>
         }
-      </div>
+      } @else if (resultatFinal(); as res) {
+        <div class="resultat-final">
+          <div class="score-hero">
+            <span class="score-label">
+              {{ estModeExam() ? ('passage.examCompleted' | t) : ('passage.testCompleted' | t) }}
+            </span>
+            <div class="score-valeur">{{ res.score }} / {{ res.total }}</div>
+            <p class="score-taux">{{ 'resultats.successRate' | t }} : {{ res.tauxReussite }}%</p>
+            @if (estModeExam() && (res.incidentsAntiTriche ?? 0) > 0) {
+              <p class="incidents-note">
+                {{ 'passage.antiCheatCount' | t : { count: res.incidentsAntiTriche ?? 0 } }}
+              </p>
+            }
+          </div>
+
+          <h3>{{ 'resultats.summary' | t }}</h3>
+          <div class="correction-liste">
+            @for (q of qz.questions; track q.id; let i = $index) {
+              @let rep = res.reponses[i];
+              <div class="correction-item" [class.ok]="rep?.correcte" [class.ko]="!rep?.correcte">
+                <div class="correction-head">
+                  <strong>{{ 'resultats.question' | t }} {{ i + 1 }}</strong>
+                  <span class="status-tag">
+                    @if (rep?.correcte) {
+                      {{ 'resultats.correct' | t }}
+                    } @else if (rep?.indexChoisi === null || rep?.indexChoisi === undefined) {
+                      {{ 'resultats.noAnswer' | t }}
+                    } @else {
+                      {{ 'resultats.incorrect' | t }}
+                    }
+                  </span>
+                </div>
+                <p class="correction-enonce">{{ q.enonce }}</p>
+                <p class="correction-reponse">
+                  <span>{{ 'passage.yourAnswer' | t }} :</span>
+                  <strong>
+                    {{
+                      rep?.indexChoisi !== null && rep?.indexChoisi !== undefined
+                        ? q.choix[rep.indexChoisi]
+                        : ('resultats.noAnswer' | t)
+                    }}
+                  </strong>
+                  ·
+                  <span>{{ 'passage.correctAnswer' | t }} :</span>
+                  <strong>{{ q.choix[q.indexBonneReponse] }}</strong>
+                </p>
+                <p class="correction-exp">
+                  <strong>{{ 'passage.explanationLabel' | t }} :</strong>
+                  {{ explicationQuestion(q) }}
+                </p>
+              </div>
+            }
+          </div>
+
+          <div class="fin-actions">
+            @if (!estModeExam()) {
+              <button type="button" class="btn-prev" (click)="recommencerTest()">
+                {{ 'resultats.replay' | t }}
+              </button>
+            }
+            <a routerLink="/resultats" class="btn-prev">
+              {{ 'passage.viewDetailedResults' | t }}
+            </a>
+            <a routerLink="/catalogue" class="btn-next">
+              {{ 'resultats.backCatalogue' | t }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="passage-empty">
+    @if (quizService.chargementEnCours()) {
+      <p>{{ 'common.loading' | t }}</p>
+    } @else {
+      <p>{{ 'passage.notFound' | t }}</p>
+      <a routerLink="/catalogue" class="btn-next">{{ 'resultats.backCatalogue' | t }}</a>
     }
   </section>
 }

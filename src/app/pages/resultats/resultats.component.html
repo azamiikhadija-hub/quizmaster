@@ -3,6 +3,16 @@
 
   @if (resultat(); as res) {
     <div class="summary-card">
+      <div class="summary-top">
+        <span class="mode-badge" [class.mode-badge--exam]="res.mode === 'exam'">
+          {{ res.mode === 'exam' ? ('passage.modeExam' | t) : ('passage.modeTest' | t) }}
+        </span>
+        @if ((res.incidentsAntiTriche ?? 0) > 0) {
+          <span class="incident-badge">
+            {{ 'passage.antiCheatCount' | t : { count: res.incidentsAntiTriche ?? 0 } }}
+          </span>
+        }
+      </div>
       <p><strong>{{ 'common.pseudo' | t }} :</strong> {{ res.pseudo }}</p>
       <p><strong>{{ 'historique.quiz' | t }} :</strong> {{ res.quizTitre }}</p>
       <p><strong>{{ 'common.score' | t }} :</strong> {{ res.score }} / {{ res.total }}</p>
@@ -12,28 +22,52 @@
     <h2>{{ 'resultats.summary' | t }}</h2>
     <ul class="reponses-list">
       @for (rep of res.reponses; track rep.questionId; let i = $index) {
+        @let q = questionPour(rep.questionId);
         <li [class.ok]="rep.correcte" [class.ko]="!rep.correcte">
-          <span>{{ 'resultats.question' | t }} #{{ i + 1 }}</span>
-          <strong>
-            @if (rep.correcte) {
-              {{ 'resultats.correct' | t }}
-            } @else if (rep.indexChoisi === null) {
-              {{ 'resultats.noAnswer' | t }}
-            } @else {
-              {{ 'resultats.incorrect' | t }}
-            }
-          </strong>
+          <div class="rep-head">
+            <span>{{ 'resultats.question' | t }} #{{ i + 1 }}</span>
+            <strong>
+              @if (rep.correcte) {
+                {{ 'resultats.correct' | t }}
+              } @else if (rep.indexChoisi === null) {
+                {{ 'resultats.noAnswer' | t }}
+              } @else {
+                {{ 'resultats.incorrect' | t }}
+              }
+            </strong>
+          </div>
+          @if (q) {
+            <p class="rep-enonce">{{ q.enonce }}</p>
+            <p class="rep-detail">
+              {{ 'passage.yourAnswer' | t }} :
+              <strong>
+                {{ rep.indexChoisi !== null ? q.choix[rep.indexChoisi] : ('resultats.noAnswer' | t) }}
+              </strong>
+              · {{ 'passage.correctAnswer' | t }} :
+              <strong>{{ q.choix[q.indexBonneReponse] }}</strong>
+            </p>
+            <p class="rep-exp">
+              <strong>{{ 'passage.explanationLabel' | t }} :</strong>
+              {{ explicationPour(rep.questionId) }}
+            </p>
+          }
         </li>
       }
     </ul>
 
     <div class="actions">
-      <button type="button" class="btn-primary" (click)="rejouer()">
-        {{ 'resultats.replay' | t }}
-      </button>
+      @if (res.mode !== 'exam') {
+        <button type="button" class="btn-primary" (click)="rejouer()">
+          {{ 'resultats.replay' | t }}
+        </button>
+      }
       <a routerLink="/catalogue" class="btn-secondary">
         {{ 'resultats.backCatalogue' | t }}
       </a>
+    </div>
+
+    <div class="classement-wrap">
+      <app-classement-quiz [quizId]="res.quizId" />
     </div>
   } @else {
     <p class="empty-msg">{{ 'resultats.noResult' | t }}</p>

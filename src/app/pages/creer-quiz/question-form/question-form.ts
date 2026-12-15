@@ -1,6 +1,5 @@
 import { Component, input, output } from '@angular/core';
 import { FormArray, FormGroup, ReactiveFormsModule } from '@angular/forms';
-// TODO: vérifie le chemin exact vers translate.pipe.ts (ex: '../../../pipes/translate.pipe' ou '../../../shared/pipes/translate.pipe')
 import { TranslatePipe } from '../../../pipes/translate.pipe';
 
 @Component({

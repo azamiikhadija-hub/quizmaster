@@ -1,15 +1,17 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 export type LangCode = 'ar' | 'fr' | 'en';
 export type TextDir = 'rtl' | 'ltr';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class I18nService {
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
   private readonly storageKey = 'qm_lang';
 
   readonly lang = signal<LangCode>(this.readInitialLang());
@@ -17,6 +19,11 @@ export class I18nService {
   readonly translations = signal<Record<string, unknown>>({});
 
   constructor() {
+    effect(() => {
+      const htmlEl = this.document.documentElement;
+      htmlEl.lang = this.lang();
+      htmlEl.dir = this.dir();
+    });
     void this.setLang(this.lang());
   }
 
@@ -34,7 +41,7 @@ export class I18nService {
 
     try {
       const data = await firstValueFrom(
-        this.http.get<Record<string, unknown>>(`assets/i18n/${newLang}.json`)
+        this.http.get<Record<string, unknown>>(`assets/i18n/${newLang}.json`),
       );
       this.translations.set(data ?? {});
     } catch {
@@ -42,7 +49,7 @@ export class I18nService {
     }
   }
 
-  t(key: string): string {
+  t(key: string, params?: Record<string, string | number>): string {
     const parts = key.split('.');
     let current: unknown = this.translations();
 
@@ -54,6 +61,17 @@ export class I18nService {
       }
     }
 
-    return typeof current === 'string' ? current : key;
+    if (typeof current !== 'string') {
+      return key;
+    }
+
+    if (!params) {
+      return current;
+    }
+
+    return Object.entries(params).reduce(
+      (acc, [paramKey, paramVal]) => acc.replaceAll(`{{${paramKey}}}`, String(paramVal)),
+      current,
+    );
   }
 }

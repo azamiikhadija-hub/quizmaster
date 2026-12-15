@@ -30,6 +30,15 @@
     }
   </div>
 
+  <div class="explication-champ">
+    <label>{{ 'creerQuiz.explicationLabel' | t }}</label>
+    <textarea
+      rows="2"
+      formControlName="explication"
+      [placeholder]="'creerQuiz.explicationPlaceholder' | t"
+    ></textarea>
+  </div>
+
   @if (group().touched) {
     @if (group().get('enonce')?.hasError('required')) {
       <small>{{ 'creerQuiz.enonceError' | t }}</small>

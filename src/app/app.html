@@ -1,2 +1,6 @@
-<app-navbar />
-<router-outlet />
+@if (!uiState.enEvaluation()) {
+  <app-navbar />
+}
+<main class="app-main" [class.app-main--evaluation]="uiState.enEvaluation()">
+  <router-outlet />
+</main>
