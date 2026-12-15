@@ -44,6 +44,10 @@ export class CreerQuiz {
     return this.form.get('questions') as FormArray<FormGroup>;
   }
 
+  get modeSelectionne(): ModeQuiz {
+    return (this.form.get('mode')?.value as ModeQuiz) ?? 'test';
+  }
+
   creerQuestion(): FormGroup {
     return this.fb.group(
       {

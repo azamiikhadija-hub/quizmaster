@@ -142,6 +142,12 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--qm-primary);
+    transform: translateY(-1px);
+  }
 
   &:disabled {
     cursor: default;
