@@ -16,11 +16,6 @@
     background: var(--bg-color);
     color: var(--text-color);
     font: inherit;
-
-    &:focus {
-      outline: none;
-      border-color: var(--qm-primary);
-    }
   }
 
   small {
@@ -47,7 +42,6 @@
   h3 {
     margin: 0;
     font-size: 1.02rem;
-    font-weight: 700;
     color: var(--qm-primary);
   }
 
@@ -84,11 +78,9 @@
   }
 
   input[type='radio'] {
-    flex-shrink: 0;
     width: 18px;
     height: 18px;
     accent-color: #10b981;
-    cursor: pointer;
   }
 
   input[type='text'] {
@@ -100,11 +92,6 @@
     background: var(--surface-color);
     color: var(--text-color);
     font: inherit;
-
-    &:focus {
-      outline: none;
-      border-color: var(--qm-primary);
-    }
   }
 }
 
@@ -128,12 +115,6 @@
     background: var(--bg-color);
     color: var(--text-color);
     font: inherit;
-    font-size: 0.9rem;
     resize: vertical;
-
-    &:focus {
-      outline: none;
-      border-color: var(--qm-primary);
-    }
   }
 }

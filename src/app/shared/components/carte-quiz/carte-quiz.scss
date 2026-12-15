@@ -92,7 +92,7 @@
   color: var(--qm-text-muted);
 
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: ui-monospace, monospace;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -118,7 +118,6 @@
 .carte__infos {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--text-color);
 }
 
 .carte__jouer {

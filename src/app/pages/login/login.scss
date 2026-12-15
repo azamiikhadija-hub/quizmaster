@@ -36,7 +36,6 @@
   margin: 0;
   font-size: 0.92rem;
   color: var(--qm-text-muted);
-  line-height: 1.45;
 }
 
 .role-badge {
@@ -45,7 +44,6 @@
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
   background: rgba(14, 165, 233, 0.14);
   color: #0284c7;
 
@@ -61,7 +59,6 @@
   border-radius: 10px;
   border: 1px solid rgba(245, 158, 11, 0.45);
   background: rgba(245, 158, 11, 0.12);
-  color: var(--text-color);
   font-size: 0.88rem;
   font-weight: 600;
   text-align: center;
@@ -86,12 +83,10 @@
     cursor: pointer;
     background: transparent;
     color: var(--qm-text-muted);
-    transition: all 0.2s ease;
 
     &.active {
       background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(91, 47, 224, 0.28);
     }
   }
 }
@@ -99,7 +94,7 @@
 form {
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 1rem;
 }
 
 .form-group {
@@ -110,7 +105,6 @@ form {
   label {
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--text-color);
   }
 
   input {
@@ -121,7 +115,6 @@ form {
     font-size: 0.95rem;
     background: var(--bg-color);
     color: var(--text-color);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus {
       outline: none;
@@ -147,13 +140,7 @@ form {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 1rem;
   padding: 0.3rem;
-  opacity: 0.75;
-
-  &:hover {
-    opacity: 1;
-  }
 }
 
 .field-hint {
@@ -177,15 +164,9 @@ form {
   font-weight: 700;
   font-size: 0.98rem;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.2s ease;
 
   &--prof {
     background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
-  }
-
-  &:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
   }
 }
 
@@ -194,7 +175,6 @@ form {
   padding: 0.75rem 0.9rem;
   border-radius: 11px;
   background: var(--accent-soft);
-  border: 1px solid rgba(124, 58, 237, 0.22);
   font-size: 0.83rem;
   display: flex;
   align-items: center;
@@ -212,11 +192,6 @@ form {
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-
-  &:hover {
-    background: var(--qm-primary);
-    color: #ffffff;
-  }
 }
 
 .switch-portal-link {
@@ -229,10 +204,6 @@ form {
     color: var(--qm-primary);
     font-weight: 700;
     text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 }
 
@@ -241,7 +212,6 @@ form {
   padding: 0.72rem 0.9rem;
   border-radius: 10px;
   background: rgba(220, 38, 38, 0.12);
-  border: 1px solid rgba(220, 38, 38, 0.3);
   color: var(--qm-danger);
   font-size: 0.9rem;
   font-weight: 600;

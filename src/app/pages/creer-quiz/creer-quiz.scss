@@ -23,7 +23,6 @@
 .creer-subtitle {
   margin: 0;
   color: var(--qm-text-muted);
-  font-size: 0.94rem;
 }
 
 .manage-link {
@@ -37,12 +36,11 @@
   font-weight: 700;
   font-size: 0.88rem;
   text-decoration: none;
-  white-space: nowrap;
+}
 
-  &:hover {
-    background: var(--qm-primary);
-    color: #ffffff;
-  }
+h2 {
+  margin: 1.75rem 0 1rem;
+  color: var(--qm-heading);
 }
 
 h2 {
@@ -94,12 +92,6 @@ form {
     background: var(--bg-color);
     color: var(--text-color);
     font: inherit;
-
-    &:focus {
-      outline: none;
-      border-color: var(--qm-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
   }
 
   small {
@@ -129,9 +121,6 @@ form {
   margin-top: 1.25rem;
 
   button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-height: 44px;
     padding: 0.6rem 1.15rem;
     border-radius: 10px;
@@ -141,23 +130,11 @@ form {
     cursor: pointer;
     font: inherit;
     font-weight: 700;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: var(--qm-primary);
-      color: #ffffff;
-    }
   }
 
   button[type='submit'] {
     background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
     border-color: transparent;
     color: #ffffff;
-  }
-}
-
-@media (max-width: 520px) {
-  .actions-bas button {
-    width: 100%;
   }
 }

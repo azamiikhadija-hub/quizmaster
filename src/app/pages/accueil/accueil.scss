@@ -57,11 +57,6 @@
   text-decoration: none;
   border: 2px solid var(--qm-primary);
   border-radius: 999px;
-  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
 }
 
 .btn__texte {
@@ -84,10 +79,6 @@
 .btn--contour {
   color: var(--qm-primary);
   background: var(--surface-color);
-
-  &:hover {
-    background: var(--accent-soft);
-  }
 }
 
 :host-context([dir='rtl']) .btn__fleche {

@@ -24,7 +24,7 @@ export function apogeeValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const val = String(control.value ?? '').trim();
     if (!val) {
-      return null; // géré par Validators.required
+      return null;
     }
     return estApogeeValide(val) ? null : { apogeeInvalide: true };
   };

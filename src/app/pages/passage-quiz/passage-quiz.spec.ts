@@ -101,13 +101,11 @@ describe('PassageQuiz', () => {
     expect(component.afficherFeedbackImmediat()).toBe(false);
     expect(component.peutRevenirEnArriere()).toBe(false);
 
-    // Simuler une perte de visibilité d'onglet sur Q1 -> passe automatiquement à Q2
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
     expect(component.indexActuel()).toBe(1);
     expect(component.incidentsAntiTriche()).toBe(1);
 
-    // Simuler une perte de visibilité d'onglet sur la dernière question -> soumet l'examen
     document.dispatchEvent(new Event('visibilitychange'));
     expect(component.termine()).toBe(true);
     expect(uiState.enEvaluation()).toBe(false);

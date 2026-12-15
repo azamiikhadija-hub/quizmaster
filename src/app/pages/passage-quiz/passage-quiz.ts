@@ -21,7 +21,7 @@ import { ModeQuiz, Question, Quiz, Reponse, Resultat } from '../../shared/models
 export class PassageQuiz implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly quizService = inject(QuizService);
+  protected readonly quizService = inject(QuizService);
   private readonly authService = inject(AuthService);
   private readonly historiqueService = inject(HistoriqueService);
   private readonly classementService = inject(ClassementService);
@@ -170,7 +170,6 @@ export class PassageQuiz implements OnInit {
     if (!q || this.termine()) {
       return;
     }
-    // En mode Test, la réponse est verrouillée après validation pour afficher la correction immédiate
     if (!this.estModeExam() && this.reponses()[q.id] !== undefined && this.reponses()[q.id] !== null) {
       return;
     }

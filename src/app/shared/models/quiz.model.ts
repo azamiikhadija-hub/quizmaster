@@ -1,5 +1,8 @@
+export type { Role, Utilisateur } from './auth.model';
+
 export type Difficulte = 'facile' | 'moyen' | 'difficile';
 export type ModeQuiz = 'test' | 'exam';
+export type Mode = ModeQuiz;
 
 export interface Question {
   id: number;

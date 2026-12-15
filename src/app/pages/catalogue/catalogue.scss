@@ -102,11 +102,6 @@
     background: var(--surface-color);
     border: 1.5px solid var(--border-color);
     border-radius: 10px;
-
-    &:focus {
-      outline: none;
-      border-color: var(--qm-primary);
-    }
   }
 }
 
