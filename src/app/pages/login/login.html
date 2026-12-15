@@ -1,0 +1,151 @@
+<section class="login-wrapper">
+  <div class="login-card" [class.login-card--prof]="estVueProf()">
+    <header class="login-header">
+      <span class="role-badge" [class.role-badge--prof]="estVueProf()">
+        {{ estVueProf() ? ('login.profPortalBadge' | t) : ('login.studentPortalBadge' | t) }}
+      </span>
+      <h2>
+        {{ estVueProf() ? ('login.profTitle' | t) : ('login.studentTitle' | t) }}
+      </h2>
+      <p class="login-subtitle">
+        {{ estVueProf() ? ('login.profSubtitle' | t) : ('login.studentSubtitle' | t) }}
+      </p>
+    </header>
+
+    @if (infoBannerKey()) {
+      <div class="info-banner" role="alert">
+        {{ infoBannerKey() | t }}
+      </div>
+    }
+
+    @if (!dedicatedProf()) {
+      <div class="role-switch" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="mode() === 'etudiant'"
+          [class.active]="mode() === 'etudiant'"
+          (click)="changerMode('etudiant')"
+        >
+          {{ 'login.roleStudent' | t }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="mode() === 'prof'"
+          [class.active]="mode() === 'prof'"
+          (click)="changerMode('prof')"
+        >
+          {{ 'login.roleProf' | t }}
+        </button>
+      </div>
+    }
+
+    @if (mode() === 'prof') {
+      <form [formGroup]="profForm" (ngSubmit)="soumettreProf()" novalidate>
+        <div class="form-group">
+          <label for="prof-email">{{ 'login.profEmailLabel' | t }}</label>
+          <input
+            id="prof-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="prof@uae.ac.ma"
+          />
+          @if (hasError('prof', 'email')) {
+            <small class="field-error">{{ 'login.emailError' | t }}</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="prof-password">{{ 'login.passwordLabel' | t }}</label>
+          <div class="password-wrap">
+            <input
+              id="prof-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              class="toggle-pw-btn"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? ('login.hidePassword' | t) : ('login.showPassword' | t)"
+            >
+              {{ showPassword() ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          @if (hasError('prof', 'password')) {
+            <small class="field-error">{{ 'login.passwordError' | t }}</small>
+          }
+        </div>
+
+        <button type="submit" class="submit-btn submit-btn--prof">
+          {{ 'login.submitProf' | t }}
+        </button>
+      </form>
+
+      <div class="hint-box">
+        <div>
+          <span>{{ 'login.demoHint' | t }}</span>
+          <strong>prof&#64;uae.ac.ma</strong> / <strong>123</strong>
+        </div>
+        <button type="button" class="demo-fill-btn" (click)="remplirDemoProf()">
+          {{ 'login.fillDemo' | t }}
+        </button>
+      </div>
+
+      @if (dedicatedProf()) {
+        <p class="switch-portal-link">
+          {{ 'login.areYouStudent' | t }}
+          <a routerLink="/login">{{ 'login.goToStudentLogin' | t }}</a>
+        </p>
+      }
+    } @else {
+      <form [formGroup]="etudiantForm" (ngSubmit)="soumettreEtudiant()" novalidate>
+        <div class="form-group">
+          <label for="etudiant-email">{{ 'login.studentEmailLabel' | t }}</label>
+          <input
+            id="etudiant-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="prenom.nom@etu.uae.ac.ma"
+          />
+          @if (hasError('etudiant', 'email')) {
+            <small class="field-error">{{ 'login.emailError' | t }}</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="etudiant-apogee">{{ 'login.apogeeLabel' | t }}</label>
+          <input
+            id="etudiant-apogee"
+            type="text"
+            inputmode="numeric"
+            formControlName="apogee"
+            placeholder="Ex: 26014589 / 202601234"
+          />
+          <small class="field-hint">{{ 'login.apogeeHint' | t }}</small>
+          @if (hasError('etudiant', 'apogee')) {
+            <small class="field-error">{{ 'login.apogeeError' | t }}</small>
+          }
+        </div>
+
+        <button type="submit" class="submit-btn">
+          {{ 'login.submitStudent' | t }}
+        </button>
+      </form>
+
+      <p class="switch-portal-link">
+        {{ 'login.areYouProf' | t }}
+        <a routerLink="/login/prof">{{ 'login.goToProfLogin' | t }}</a>
+      </p>
+    }
+
+    @if (erreurKey()) {
+      <p class="error-msg" role="alert">{{ erreurKey() | t }}</p>
+    }
+  </div>
+</section>

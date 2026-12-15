@@ -1,6 +1,9 @@
 <header class="navbar">
   <div class="navbar-brand">
-    <a routerLink="/" (click)="fermerMenu()">{{ 'common.appName' | t }}</a>
+    <a routerLink="/" class="brand-link" (click)="fermerMenu()">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>{{ 'common.appName' | t }}</span>
+    </a>
   </div>
 
   <button
@@ -13,29 +16,70 @@
   </button>
 
   <nav class="navbar-links" [class.open]="menuOuvert()">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="fermerMenu()"
+    >
       {{ 'nav.home' | t }}
     </a>
     <a routerLink="/catalogue" routerLinkActive="active" (click)="fermerMenu()">
       {{ 'nav.catalogue' | t }}
     </a>
-    <a routerLink="/creer" routerLinkActive="active" (click)="fermerMenu()">
-      {{ 'nav.create' | t }}
-    </a>
-    <a routerLink="/quiz/1" routerLinkActive="active" (click)="fermerMenu()">
-      Quiz
-    </a>
-    <a routerLink="/resultats" routerLinkActive="active" (click)="fermerMenu()">
-      {{ 'nav.results' | t }}
-    </a>
-    <a routerLink="/historique" routerLinkActive="active" (click)="fermerMenu()">
-      {{ 'nav.history' | t }}
-    </a>
+
+    @if (auth.estProf()) {
+      <a routerLink="/creer" routerLinkActive="active" (click)="fermerMenu()">
+        {{ 'nav.create' | t }}
+      </a>
+      <a routerLink="/prof/examens" routerLinkActive="active" (click)="fermerMenu()">
+        {{ 'nav.manageExams' | t }}
+      </a>
+    }
+
+    @if (auth.estConnecte()) {
+      <a routerLink="/resultats" routerLinkActive="active" (click)="fermerMenu()">
+        {{ 'nav.results' | t }}
+      </a>
+      <a routerLink="/historique" routerLinkActive="active" (click)="fermerMenu()">
+        {{ 'nav.history' | t }}
+      </a>
+    }
   </nav>
 
   <div class="navbar-actions">
-    <button type="button" class="theme-btn" (click)="toggleTheme()">
-      {{ modeSombre() ? ('nav.lightMode' | t) : ('nav.darkMode' | t) }}
+    @if (auth.estConnecte()) {
+      <div class="user-pill" [class.user-pill--prof]="auth.estProf()">
+        <span class="role-tag">
+          {{ auth.estProf() ? ('nav.roleProf' | t) : ('nav.roleStudent' | t) }}
+        </span>
+        <span class="user-identity">
+          @if (auth.apogeeActuel(); as apogee) {
+            {{ apogee }} ·
+          }
+          {{ auth.utilisateurActuel()?.email }}
+        </span>
+      </div>
+      <button type="button" class="logout-btn" (click)="seDeconnecter()">
+        {{ 'nav.logout' | t }}
+      </button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active" class="login-link" (click)="fermerMenu()">
+        {{ 'nav.studentLogin' | t }}
+      </a>
+      <a routerLink="/login/prof" routerLinkActive="active" class="prof-link" (click)="fermerMenu()">
+        {{ 'nav.profLogin' | t }}
+      </a>
+    }
+
+    <button
+      type="button"
+      class="theme-btn"
+      (click)="toggleTheme()"
+      [attr.aria-label]="modeSombre() ? ('nav.lightMode' | t) : ('nav.darkMode' | t)"
+    >
+      {{ modeSombre() ? '☀️' : '🌙' }}
+      <span class="theme-label">{{ modeSombre() ? ('nav.lightMode' | t) : ('nav.darkMode' | t) }}</span>
     </button>
     <app-langue-selector />
   </div>

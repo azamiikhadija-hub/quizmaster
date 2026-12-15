@@ -1,0 +1,136 @@
+<section class="gestion-examens">
+  <header class="page-header">
+    <div>
+      <span class="prof-chip">{{ 'profExams.badge' | t }}</span>
+      <h1>{{ 'profExams.title' | t }}</h1>
+      <p class="subtitle">{{ 'profExams.subtitle' | t }}</p>
+    </div>
+    <a routerLink="/creer" class="btn-create">
+      {{ 'profExams.newQuizBtn' | t }}
+    </a>
+  </header>
+
+  <div class="workspace-grid">
+    <aside class="quiz-list-panel">
+      <div class="search-box">
+        <input
+          type="search"
+          [ngModel]="filtreTexte()"
+          (ngModelChange)="filtreTexte.set($event)"
+          [placeholder]="'profExams.searchPlaceholder' | t"
+        />
+      </div>
+
+      <div class="quiz-items">
+        @for (q of quizzesFiltres(); track q.id) {
+          <button
+            type="button"
+            class="quiz-item"
+            [class.active]="quizSelectionne()?.id === q.id"
+            (click)="selectionnerQuiz(q.id)"
+          >
+            <div class="quiz-item__top">
+              <span class="quiz-item__title">{{ q.titre }}</span>
+              <span class="count-pill" [class.count-pill--active]="nombreAssignes(q.id) > 0">
+                {{ nombreAssignes(q.id) }} {{ 'profExams.assignedShort' | t }}
+              </span>
+            </div>
+            <div class="quiz-item__meta">
+              <code>ID: {{ q.id }}</code>
+              <span>{{ q.categorie }} · {{ q.questions.length }} Q</span>
+            </div>
+          </button>
+        } @empty {
+          <p class="empty-msg">{{ 'profExams.noQuizMatch' | t }}</p>
+        }
+      </div>
+    </aside>
+
+    <div class="assignment-panel">
+      @if (quizSelectionne(); as qz) {
+        <div class="panel-header">
+          <div>
+            <div class="id-row">
+              <span class="id-badge">ID : {{ qz.id }}</span>
+              <span class="mode-default-badge">
+                {{ qz.questions.length }} {{ 'catalogue.questions' | t }} · {{ qz.tempsParQuestion }}s
+              </span>
+            </div>
+            <h2>{{ qz.titre }}</h2>
+            <p class="rule-hint">{{ 'profExams.ruleExplanation' | t }}</p>
+          </div>
+
+          <div class="panel-actions">
+            <a [routerLink]="['/quiz', qz.id]" class="btn-preview">
+              {{ 'profExams.previewQuiz' | t }}
+            </a>
+            @if (quizService.estQuizPersonnalise(qz.id)) {
+              <button
+                type="button"
+                class="btn-delete-quiz"
+                (click)="supprimerQuizPerso(qz.id)"
+              >
+                {{ 'profExams.deleteQuiz' | t }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="add-box">
+          <label for="apogee-batch">{{ 'profExams.addApogeeLabel' | t }}</label>
+          <textarea
+            id="apogee-batch"
+            rows="3"
+            [ngModel]="saisieApogees()"
+            (ngModelChange)="saisieApogees.set($event)"
+            [placeholder]="'profExams.addApogeePlaceholder' | t"
+          ></textarea>
+          <div class="add-box__footer">
+            <small>{{ 'profExams.apogeeFormatNote' | t }}</small>
+            <button type="button" class="btn-add" (click)="ajouterEtudiants()">
+              {{ 'profExams.assignBtn' | t }}
+            </button>
+          </div>
+        </div>
+
+        @if (feedback(); as fb) {
+          <div class="feedback-banner" [class.feedback-banner--err]="fb.type === 'err'" role="status">
+            {{ fb.message }}
+          </div>
+        }
+
+        <div class="assigned-section">
+          <div class="assigned-header">
+            <h3>
+              {{ 'profExams.assignedListTitle' | t }} ({{ etudiantsAssignes().length }})
+            </h3>
+            @if (etudiantsAssignes().length > 0) {
+              <button type="button" class="btn-clear-all" (click)="viderListe()">
+                {{ 'profExams.clearAll' | t }}
+              </button>
+            }
+          </div>
+
+          @if (etudiantsAssignes().length > 0) {
+            <ul class="apogee-chips">
+              @for (idEtudiant of etudiantsAssignes(); track idEtudiant) {
+                <li class="apogee-chip">
+                  <span>{{ idEtudiant }}</span>
+                  <button
+                    type="button"
+                    (click)="retirerEtudiant(idEtudiant)"
+                    [attr.aria-label]="'profExams.removeStudent' | t"
+                  >
+                    ×
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="empty-assigned">{{ 'profExams.noAssignedStudents' | t }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

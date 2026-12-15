@@ -1,10 +1,12 @@
 export type Difficulte = 'facile' | 'moyen' | 'difficile';
+export type ModeQuiz = 'test' | 'exam';
 
 export interface Question {
   id: number;
   enonce: string;
   choix: string[]; // 4 choix
   indexBonneReponse: number;
+  explication?: string;
 }
 
 export interface Quiz {
@@ -12,8 +14,10 @@ export interface Quiz {
   titre: string;
   categorie: string;
   difficulte: Difficulte;
-  tempsParQuestion: number; // defaut 20 secondes
+  mode?: ModeQuiz; // 'test' par défaut si non précisé
+  tempsParQuestion: number; // défaut 20 secondes
   questions: Question[];
+  creePar?: string;
 }
 
 export interface Reponse {
@@ -26,10 +30,14 @@ export interface Resultat {
   id: string;
   quizId: string;
   quizTitre: string;
+  mode?: ModeQuiz;
   pseudo: string;
+  apogee?: string;
+  email?: string;
   score: number;
   total: number;
   tauxReussite: number;
+  incidentsAntiTriche?: number;
   date: string; // format ISO
   reponses: Reponse[];
 }

@@ -1,6 +1,8 @@
-import { Component, signal, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '../../../pipes/translate.pipe';
+import { AuthService } from '../../../services/auth.service';
 import { LangueSelectorComponent } from '../langue-selector/langue-selector.component';
 
 @Component({
@@ -8,14 +10,21 @@ import { LangueSelectorComponent } from '../langue-selector/langue-selector.comp
   standalone: true,
   imports: [RouterLink, RouterLinkActive, TranslatePipe, LangueSelectorComponent],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss'
+  styleUrl: './navbar.component.scss',
 })
 export class NavbarComponent {
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
+
   readonly menuOuvert = signal(false);
   readonly modeSombre = signal(localStorage.getItem('qm_theme') === 'dark');
 
   constructor() {
-    document.documentElement.setAttribute('data-theme', this.modeSombre() ? 'dark' : 'light');
+    this.document.documentElement.setAttribute(
+      'data-theme',
+      this.modeSombre() ? 'dark' : 'light',
+    );
   }
 
   toggleMenu(): void {
@@ -31,6 +40,12 @@ export class NavbarComponent {
     this.modeSombre.set(next);
     const theme = next ? 'dark' : 'light';
     localStorage.setItem('qm_theme', theme);
-    document.documentElement.setAttribute('data-theme', theme);
+    this.document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  seDeconnecter(): void {
+    this.auth.logout();
+    this.fermerMenu();
+    void this.router.navigate(['/login']);
   }
 }

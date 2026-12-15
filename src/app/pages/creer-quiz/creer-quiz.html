@@ -1,36 +1,79 @@
 <section class="creer">
-  <h1>Créer un quiz</h1>
+  <header class="creer-header">
+    <div>
+      <h1>{{ 'creerQuiz.title' | t }}</h1>
+      <p class="creer-subtitle">{{ 'creerQuiz.subtitle' | t }}</p>
+    </div>
+    <a routerLink="/prof/examens" class="manage-link">
+      {{ 'creerQuiz.manageAssignments' | t }}
+    </a>
+  </header>
 
   <form [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
-    <div class="champ">
-      <label for="titre">Titre</label>
-      <input id="titre" type="text" formControlName="titre" />
-      @if (form.get('titre')?.invalid && form.get('titre')?.touched) {
-        <small>Le titre est requis (au moins 3 caractères).</small>
-      }
-    </div>
-
-    <div class="champ">
-      <label for="categorie">Catégorie</label>
-      <input id="categorie" type="text" formControlName="categorie" />
-      @if (form.get('categorie')?.invalid && form.get('categorie')?.touched) {
-        <small>La catégorie est requise.</small>
-      }
-    </div>
-
-    <div class="champ">
-      <label for="difficulte">Difficulté</label>
-      <select id="difficulte" formControlName="difficulte">
-        @for (d of difficultes; track d) {
-          <option [value]="d">{{ d }}</option>
+    <div class="meta-grid">
+      <div class="champ">
+        <label for="titre">{{ 'creerQuiz.titreLabel' | t }}</label>
+        <input id="titre" type="text" formControlName="titre" [placeholder]="'creerQuiz.titrePlaceholder' | t" />
+        @if (form.get('titre')?.invalid && form.get('titre')?.touched) {
+          <small>{{ 'creerQuiz.titreError' | t }}</small>
         }
-      </select>
+      </div>
+
+      <div class="champ">
+        <label for="categorie">{{ 'creerQuiz.categorieLabel' | t }}</label>
+        <input id="categorie" type="text" formControlName="categorie" [placeholder]="'creerQuiz.categoriePlaceholder' | t" />
+        @if (form.get('categorie')?.invalid && form.get('categorie')?.touched) {
+          <small>{{ 'creerQuiz.categorieError' | t }}</small>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="difficulte">{{ 'creerQuiz.difficulteLabel' | t }}</label>
+        <select id="difficulte" formControlName="difficulte">
+          @for (d of difficultes; track d) {
+            <option [value]="d">{{ ('creerQuiz.difficultes.' + d) | t }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="mode">{{ 'creerQuiz.modeLabel' | t }}</label>
+        <select id="mode" formControlName="mode">
+          @for (m of modes; track m) {
+            <option [value]="m">{{ ('creerQuiz.modes.' + m) | t }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="tempsParQuestion">{{ 'creerQuiz.tempsLabel' | t }}</label>
+        <input id="tempsParQuestion" type="number" min="5" max="300" formControlName="tempsParQuestion" />
+        @if (form.get('tempsParQuestion')?.invalid && form.get('tempsParQuestion')?.touched) {
+          <small>{{ 'creerQuiz.tempsError' | t }}</small>
+        }
+      </div>
     </div>
 
-    <h2>Questions ({{ questions.length }})</h2>
+    <div class="champ champ--full">
+      <label for="apogeesExam">{{ 'creerQuiz.apogeesExamLabel' | t }}</label>
+      <textarea
+        id="apogeesExam"
+        rows="2"
+        formControlName="apogeesExam"
+        [placeholder]="'creerQuiz.apogeesExamPlaceholder' | t"
+      ></textarea>
+      <span class="champ-aide">{{ 'creerQuiz.apogeesExamHint' | t }}</span>
+      @if (apogeesInvalides().length > 0) {
+        <small>
+          {{ 'creerQuiz.apogeesInvalidError' | t }} : {{ apogeesInvalides().join(', ') }}
+        </small>
+      }
+    </div>
+
+    <h2>{{ 'creerQuiz.questionsTitle' | t }} ({{ questions.length }})</h2>
 
     @if (questions.hasError('minQuestions')) {
-      <p>Le quiz doit contenir au moins 5 questions.</p>
+      <p class="form-alert">{{ 'creerQuiz.minQuestionsError' | t }}</p>
     }
 
     @for (q of questions.controls; track $index) {
@@ -40,10 +83,16 @@
         (supprimer)="supprimerQuestion($index)"
       />
     } @empty {
-      <p>Aucune question. Ajoutez-en au moins 5.</p>
+      <p class="form-alert">{{ 'creerQuiz.emptyQuestions' | t }}</p>
     }
 
-    <button type="button" (click)="ajouterQuestion()">+ Ajouter une question</button>
-    <button type="submit">Enregistrer le quiz</button>
+    <div class="actions-bas">
+      <button type="button" (click)="ajouterQuestion()">
+        {{ 'creerQuiz.addQuestion' | t }}
+      </button>
+      <button type="submit">
+        {{ 'creerQuiz.submit' | t }}
+      </button>
+    </div>
   </form>
 </section>

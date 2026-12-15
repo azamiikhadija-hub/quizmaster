@@ -5,28 +5,39 @@
 .carte {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   height: 100%;
   padding: 1.25rem;
-  color: #1b1245;
+  color: var(--text-color);
   text-decoration: none;
-  background: #ffffff;
-  border: 1px solid var(--qm-border);
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(27, 18, 69, 0.06);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--qm-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
   &:hover {
     transform: translateY(-3px);
-    border-color: #5b2fe0;
-    box-shadow: 0 12px 28px rgba(91, 47, 224, 0.18);
+    border-color: var(--qm-primary);
+    box-shadow: var(--qm-shadow-lg);
+  }
+
+  &--exam {
+    border-top: 3px solid var(--qm-danger);
   }
 }
 
+.carte__badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .carte__badge {
-  align-self: flex-start;
-  padding: 0.25rem 0.9rem;
-  font-size: 0.95rem;
+  padding: 0.2rem 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: capitalize;
   color: #ffffff;
@@ -45,16 +56,53 @@
   }
 }
 
+.carte__mode {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--qm-success);
+
+  &--exam {
+    background: rgba(220, 38, 38, 0.14);
+    color: var(--qm-danger);
+  }
+}
+
 .carte__titre {
   margin: 0.25rem 0 0;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1.3;
+  color: var(--qm-heading);
 }
 
 .carte__categorie {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--qm-text-muted);
+}
+
+.carte__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--qm-text-muted);
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.carte__assigned {
+  font-weight: 700;
+  color: var(--qm-primary);
+  white-space: nowrap;
 }
 
 .carte__pied {
@@ -64,17 +112,25 @@
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--qm-border);
+  border-top: 1px solid var(--border-color);
 }
 
 .carte__infos {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: #1b1245;
+  color: var(--text-color);
 }
 
 .carte__jouer {
-  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: #3b1a9e;
+  color: var(--qm-primary);
+}
+
+:host-context([dir='rtl']) .carte__fleche {
+  display: inline-block;
+  transform: scaleX(-1);
 }
