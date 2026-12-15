@@ -1,0 +1,219 @@
+.login-wrapper {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--surface-color);
+  box-shadow: var(--qm-shadow-lg);
+  border: 1px solid var(--border-color);
+
+  &--prof {
+    border-top: 4px solid var(--qm-primary);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
+
+  h2 {
+    margin: 0.65rem 0 0.35rem;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--qm-heading);
+  }
+}
+
+.login-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--qm-text-muted);
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284c7;
+
+  &--prof {
+    background: var(--accent-soft);
+    color: var(--qm-primary);
+  }
+}
+
+.info-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  padding: 0.32rem;
+  border-radius: 12px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+
+  button {
+    padding: 0.62rem 1rem;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: transparent;
+    color: var(--qm-text-muted);
+
+    &.active {
+      background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
+      color: #ffffff;
+    }
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    font-size: 0.95rem;
+    background: var(--bg-color);
+    color: var(--text-color);
+
+    &:focus {
+      outline: none;
+      border-color: var(--qm-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  }
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-inline-end: 2.8rem;
+  }
+}
+
+.toggle-pw-btn {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+.field-hint {
+  font-size: 0.79rem;
+  color: var(--qm-text-muted);
+}
+
+.field-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--qm-danger);
+}
+
+.submit-btn {
+  margin-top: 0.35rem;
+  padding: 0.85rem 1.2rem;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+
+  &--prof {
+    background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
+  }
+}
+
+.hint-box {
+  margin-top: 1.1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  font-size: 0.83rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.demo-fill-btn {
+  padding: 0.32rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--qm-primary);
+  background: var(--surface-color);
+  color: var(--qm-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switch-portal-link {
+  margin: 1.15rem 0 0;
+  text-align: center;
+  font-size: 0.87rem;
+  color: var(--qm-text-muted);
+
+  a {
+    color: var(--qm-primary);
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.error-msg {
+  margin-top: 1rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--qm-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}

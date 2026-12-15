@@ -14,6 +14,7 @@
         <thead>
           <tr>
             <th>{{ 'historique.quiz' | t }}</th>
+            <th>{{ 'historique.mode' | t }}</th>
             <th>{{ 'common.pseudo' | t }}</th>
             <th>{{ 'historique.result' | t }}</th>
             <th>{{ 'common.date' | t }}</th>
@@ -23,9 +24,14 @@
           @for (item of historiqueService.liste(); track item.id) {
             <tr>
               <td>{{ item.quizTitre }}</td>
+              <td>
+                <span class="mode-pill" [class.mode-pill--exam]="item.mode === 'exam'">
+                  {{ item.mode === 'exam' ? ('passage.modeExam' | t) : ('passage.modeTest' | t) }}
+                </span>
+              </td>
               <td>{{ item.pseudo }}</td>
               <td>{{ item.score }} / {{ item.total }} ({{ item.tauxReussite }}%)</td>
-              <td>{{ item.date | date:'short' }}</td>
+              <td>{{ item.date | date : 'short' }}</td>
             </tr>
           }
         </tbody>

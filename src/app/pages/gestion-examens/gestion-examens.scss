@@ -1,0 +1,258 @@
+.gestion-examens {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+
+  h1 {
+    margin: 0.4rem 0 0.25rem;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--qm-heading);
+  }
+}
+
+.prof-chip,
+.id-badge,
+.count-pill {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--qm-primary);
+}
+
+.subtitle,
+.rule-hint,
+.empty-assigned,
+.empty-msg {
+  color: var(--qm-text-muted);
+  margin: 0;
+}
+
+.btn-create,
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.quiz-list-panel,
+.assignment-panel {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.15rem;
+  box-shadow: var(--qm-shadow);
+}
+
+.search-box input,
+.add-box textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font: inherit;
+}
+
+.search-box input {
+  margin-bottom: 0.85rem;
+}
+
+.quiz-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.quiz-item {
+  width: 100%;
+  text-align: start;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  cursor: pointer;
+
+  &.active {
+    border-color: var(--qm-primary);
+    background: var(--accent-soft);
+  }
+}
+
+.quiz-item__top,
+.quiz-item__meta,
+.panel-header,
+.add-box__footer,
+.assigned-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quiz-item__title {
+  font-weight: 700;
+}
+
+.quiz-item__meta {
+  font-size: 0.78rem;
+  color: var(--qm-text-muted);
+  margin-top: 0.3rem;
+}
+
+.count-pill--active {
+  background: var(--qm-primary);
+  color: #fff;
+}
+
+.panel-header {
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+
+  h2 {
+    margin: 0.4rem 0 0.25rem;
+    color: var(--qm-heading);
+  }
+}
+
+.id-row,
+.panel-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mode-default-badge {
+  font-size: 0.76rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  color: var(--qm-text-muted);
+}
+
+.btn-preview,
+.btn-delete-quiz,
+.btn-clear-all {
+  padding: 0.45rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-preview {
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.btn-delete-quiz,
+.btn-clear-all {
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--qm-danger);
+}
+
+.add-box {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--qm-text-muted);
+  }
+}
+
+.feedback-banner {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--qm-success);
+  font-weight: 600;
+
+  &--err {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--qm-danger);
+  }
+}
+
+.assigned-section {
+  margin-top: 1.25rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+.apogee-chips {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.apogee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+
+  button {
+    border: none;
+    background: transparent;
+    color: var(--qm-danger);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}

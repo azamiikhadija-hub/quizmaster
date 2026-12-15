@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 64px);
-  background: #f8f7fc;
 }
 
 .hero {
@@ -26,22 +25,23 @@
 
 .hero__logo {
   display: block;
-  width: clamp(260px, 60vw, 700px);
+  width: clamp(240px, 55vw, 560px);
   height: auto;
 }
 
 .hero__slogan {
-  margin: 0.75rem 0 2.5rem;
-  font-size: clamp(1.05rem, 4.2vw, 2.25rem);
-  font-weight: 500;
-  color: #1b1245;
+  margin: 0.9rem 0 2.4rem;
+  font-size: clamp(1.05rem, 3.2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--qm-heading);
+  max-width: 720px;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
   width: 100%;
 }
 
@@ -50,14 +50,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 60px;
-  padding: 0 1.75rem;
+  min-height: 58px;
+  padding: 0 1.65rem;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  border: 2px solid #5b2fe0;
+  border: 2px solid var(--qm-primary);
   border-radius: 999px;
-  transition: background 0.2s, border-color 0.2s;
 }
 
 .btn__texte {
@@ -66,58 +65,30 @@
 }
 
 .btn__icone {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.35rem;
+  height: 1.35rem;
   flex-shrink: 0;
 }
 
 .btn--plein {
   color: #ffffff;
-  background: #5b2fe0;
-  box-shadow: 0 10px 24px rgba(91, 47, 224, 0.3);
-
-  &:hover {
-    background: #4a24c4;
-    border-color: #4a24c4;
-  }
+  background: linear-gradient(135deg, var(--qm-primary), var(--qm-secondary));
+  box-shadow: 0 10px 24px rgba(91, 47, 224, 0.28);
 }
 
 .btn--contour {
-  color: #5b2fe0;
-  background: #ffffff;
-
-  &:hover {
-    background: #f3f1fb;
-  }
+  color: var(--qm-primary);
+  background: var(--surface-color);
 }
 
 :host-context([dir='rtl']) .btn__fleche {
   transform: scaleX(-1);
 }
 
-@media (min-width: 900px) {
-  .hero__slogan {
-    white-space: nowrap;
-  }
-
-  .btn {
-    min-height: 78px;
-    font-size: 1.3rem;
-  }
-
-  .btn--plein {
-    min-width: 360px;
-  }
-
-  .btn--contour {
-    min-width: 315px;
-  }
-}
-
 @media (max-width: 520px) {
   .hero__actions {
     flex-direction: column;
     align-items: stretch;
-    max-width: 360px;
+    max-width: 340px;
   }
 }

@@ -1,13 +1,15 @@
+export type { Role, Utilisateur } from './auth.model';
+
 export type Difficulte = 'facile' | 'moyen' | 'difficile';
-export type Mode = 'test' | 'examen';
-export type Role = 'etudiant' | 'professeur';
+export type ModeQuiz = 'test' | 'exam';
+export type Mode = ModeQuiz;
 
 export interface Question {
   id: number;
   enonce: string;
   choix: string[]; // 4 choix
   indexBonneReponse: number;
-  explication?: string; // justification de la bonne réponse
+  explication?: string;
 }
 
 export interface Quiz {
@@ -15,9 +17,10 @@ export interface Quiz {
   titre: string;
   categorie: string;
   difficulte: Difficulte;
-  tempsParQuestion: number; // defaut 20 secondes
-  mode?: Mode; // 'test' par défaut
+  mode?: ModeQuiz; // 'test' par défaut si non précisé
+  tempsParQuestion: number; // défaut 20 secondes
   questions: Question[];
+  creePar?: string;
 }
 
 export interface Reponse {
@@ -30,14 +33,16 @@ export interface Resultat {
   id: string;
   quizId: string;
   quizTitre: string;
+  mode?: ModeQuiz;
   pseudo: string;
+  apogee?: string;
+  email?: string;
   score: number;
   total: number;
   tauxReussite: number;
+  incidentsAntiTriche?: number;
   date: string; // format ISO
   reponses: Reponse[];
-  mode?: Mode;
-  apogee?: string;
 }
 
 export interface EntreeClassement {
@@ -46,11 +51,4 @@ export interface EntreeClassement {
   score: number;
   total: number;
   date: string;
-}
-
-export interface Utilisateur {
-  role: Role;
-  email: string;
-  apogee?: string; // seulement pour l'étudiant
-  nom?: string;
 }

@@ -1,13 +1,27 @@
-﻿<a class="carte" [routerLink]="['/quiz', quiz().id]">
-  <span class="carte__badge carte__badge--{{ quiz().difficulte }}">
-    {{ libelleDifficulte() || quiz().difficulte }}
-  </span>
+﻿<a class="carte" [class.carte--exam]="modeResolu() === 'exam'" [routerLink]="['/quiz', quiz().id]">
+  <div class="carte__badges">
+    <span class="carte__badge carte__badge--{{ quiz().difficulte }}">
+      {{ libelleDifficulte() || quiz().difficulte }}
+    </span>
+    <span class="carte__mode" [class.carte__mode--exam]="modeResolu() === 'exam'">
+      {{ libelleMode() }}
+    </span>
+  </div>
 
   <h3 class="carte__titre">{{ quiz().titre }}</h3>
   <p class="carte__categorie">{{ quiz().categorie }}</p>
 
+  <div class="carte__meta">
+    <code>ID: {{ quiz().id }}</code>
+    @if (afficherAssignes()) {
+      <span class="carte__assigned">
+        {{ nbEtudiantsAssignes() }} {{ 'profExams.assignedShort' | t }}
+      </span>
+    }
+  </div>
+
   <div class="carte__pied">
     <span class="carte__infos">{{ nombreQuestions() }} {{ libelleQuestions() }}</span>
-    <span class="carte__jouer">{{ libelleJouer() }} &rarr;</span>
+    <span class="carte__jouer">{{ libelleJouer() }} <span class="carte__fleche">&rarr;</span></span>
   </div>
 </a>
